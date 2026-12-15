@@ -362,7 +362,7 @@ export function App() {
           </div>
         </section>
         <footer>
-          <span>로컬 시연 · 540 × 960 · 무음 WebM</span>
+          <span>프로토타입 시연 · 540 × 960 · 무음 WebM</span>
           <button onClick={() => openPanel("info")}>
             <CircleHelp />
             시연 범위와 요금 기준
