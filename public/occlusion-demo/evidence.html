@@ -1,0 +1,108 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>쇼더스 · 실측 기록</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    main { max-width: 910px; }
+    section { display: block; }
+    h2 { padding: 12px 0; border: none; font-size: 19px; }
+    .track { display: flex; overflow: hidden; height: 32px; border-radius: 7px; }
+    .track b { background: #64748b; }
+    .track b:nth-child(2) { background: #3b82f6; }
+    .track b:nth-child(3) { background: #1d4ed8; }
+    .track b:nth-child(4) { background: #0f172a; }
+    .track b:nth-child(-n+3) { border-right: 2px solid #ffffff; }
+    .paper { border: 1px solid #dde0ee; padding: 22px 24px; background: #ffffff; border-radius: 18px; margin: 18px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e1e4ef; }
+    td:nth-child(n+2) { font-variant-numeric: tabular-nums; }
+    th { color: #535977; }
+    details { padding: 12px 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    a { color: #2563eb; }
+    @media (max-width: 520px) {
+      td, th { font-size: 12px; padding: 8px 3px; }
+      .paper { padding: 12px; }
+      .paper p { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div><b><i>▶</i> ShortUs</b><span>제품 개선 시연</span></div>
+    <small>양정규　 /　 Product Engineer</small>
+  </header>
+  <main>
+    <nav><a href="../">00 · 스튜디오 시연</a>
+      <a href="index.html">01　첫 결제</a>
+      <a href="wait.html">02　생성 중 선택</a>
+      <b>03　실측 기록</b>
+    </nav>
+    <h1>두 화면에서 직접 확인한 것</h1>
+    <div class="paper">
+      <h2>요금표에서 가격과 제거 조건이 함께 보였을까?</h2>
+      <p>각 칸은 Creator 가격과 워터마크 제거 문구 순입니다. 390에서 관찰한 진입 위치를 기준으로 세 크기에서 동일한 스크롤 위치를 대조했습니다.</p>
+      <table>
+        <tr><th>브라우저 크기</th><th>Y 175</th><th>Y 295</th><th>Y 415</th></tr>
+        <tr><td>390 × 844</td><td>가림 / 밖</td><td>보임 / 가림</td><td>둘 다 보임</td></tr>
+        <tr><td>430 × 932</td><td>보임 / 가림</td><td>둘 다 보임</td><td>둘 다 보임</td></tr>
+        <tr><td>1366 × 768</td><td>둘 다 보임</td><td>둘 다 보임</td><td>밖 / 보임</td></tr>
+      </table>
+      <small>가림은 보상 카드가 9개 지점 모두를 덮은 경우입니다. 밖은 화면 밖, 보임은 9개 지점 전부가 해당 요소에 닿은 경우입니다.</small>
+    </div>
+    <h2>109초 동안 무엇을 선택할 수 있었을까?</h2>
+    <p>12월 14일 무료 계정에서 149자 원고로 자동 완성을 실행했습니다. 약 1초 간격으로 113번 화면을 기록했습니다.</p>
+    <div class="paper">
+      <h2>처음 관찰한 시점</h2>
+      <div class="track" aria-hidden="true">
+        <b style="width:7.8%"></b><b style="width:18.5%"></b><b style="width:36.4%"></b><b style="width:37.3%"></b>
+      </div>
+      <table>
+        <thead><tr><th>단계</th><th>경과</th><th>화면에서 확인한 변화</th></tr></thead>
+        <tbody>
+          <tr><td>대본</td><td>1.4초</td><td>미리 보기 문구 관찰</td></tr>
+          <tr><td>음성</td><td>8.5초</td><td>나레이션 제작</td></tr>
+          <tr><td>디자인</td><td>28.7초</td><td>장면별 자료 선택</td></tr>
+          <tr><td>영상 조합</td><td>68.3초</td><td>편집 전환 문구 사라짐</td></tr>
+          <tr><td>완성</td><td>109초</td><td>22.4초 영상 · 실제 5크레딧</td></tr>
+        </tbody>
+      </table>
+      <p>화면 진행률 44%가 표시된 67.3초에는 선택지가 있었고, 65%가 표시된 68.3초에는 보이지 않았습니다. 이 영상 한 편의 관찰입니다.</p>
+    </div>
+    <div class="paper">
+      <h2>스위치 안에서 실제로 닿는 지점</h2>
+      <p>프로모션을 펼친 채로 두 스위치의 가로·세로 세 지점씩을 교차해 확인했습니다.</p>
+      <table>
+        <thead><tr><th>브라우저 크기</th><th>미리 보기</th><th>알림</th></tr></thead>
+        <tbody>
+          <tr><td>390 × 844</td><td>9 / 9</td><td>9 / 9</td></tr>
+          <tr><td>430 × 932</td><td>9 / 9</td><td>9 / 9</td></tr>
+          <tr><td>768 × 1024</td><td>9 / 9</td><td>9 / 9</td></tr>
+          <tr><td>1366 × 768</td><td>0 / 9</td><td>0 / 9</td></tr>
+          <tr><td>1440 × 900</td><td>9 / 9</td><td>0 / 9</td></tr>
+          <tr><td>1524 × 728</td><td>0 / 9</td><td>0 / 9</td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>같은 화면에서 배너만 접으면?</summary>
+        <p>1524 × 728에서 배너를 펼치면 두 스위치 모두 0/9, 접으면 9/9, 다시 펼치면 0/9였습니다. 배너를 접은 뒤 실제로 전환 안내를 열어 보고 자동 완성을 유지했습니다.</p>
+      </details>
+      <small>검사 좌표는 가로 12·50·88%, 세로 15·50·85%입니다. 실기기나 고객 9명을 뜻하지 않습니다.</small>
+    </div>
+    <div class="paper">
+      <h2>관찰값을 다시 확인하려면</h2>
+      <p>쇼더스 화면에서 읽은 값을 아래 파일로 정리했습니다. 사람 수나 운영 로그가 아닙니다.</p>
+      <p>
+        <a href="billing.csv" download>요금표 9개 조건</a>　·　
+        <a href="switches.csv" download>스위치 좌표</a>　·　
+        <a href="timeline.csv" download>한 작업의 113개 시점</a>
+      </p>
+      <small>요금표는 각 행에서 9점을 도달·보상 가림·화면 밖으로 분류했습니다. 스위치의 cover, folded, expanded는 배너를 펼친 상태, 접은 상태, 다시 펼친 상태입니다. 생성 기록의 0과 1은 문구나 완료 표시의 부재와 존재를 뜻합니다. 경과 시간 단위는 초입니다.</small>
+    </div>
+    <footer>화면 관찰 기록 · 운영 전환율과 만족도 효과는 미측정입니다.</footer>
+  </main>
+</body>
+</html>

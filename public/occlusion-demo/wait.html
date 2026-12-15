@@ -1,0 +1,83 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>쇼더스 · 생성 중 선택</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .probe {
+      background: #edf7f4;
+      border: 1px solid #bfded6;
+      border-radius: 13px;
+      padding: 16px 18px;
+      margin: 15px 0 0;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .probe small { display: block; font-size: 13px; }
+    .probe button { background: #06594d; color: #ffffff; }
+    #readout { display: flex; flex-wrap: wrap; gap: 8px; }
+    #readout span {
+      flex: 1 1 255px;
+      color: #183440;
+      font-size: 14px;
+      padding: 12px 15px;
+      background: #ffffff;
+      border: 1px solid #d3dedf;
+      border-radius: 9px;
+      margin-top: 9px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div><b><i>▶</i> ShortUs</b><span>제품 개선 시연</span></div>
+    <small>양정규　 /　 Product Engineer</small>
+  </header>
+  <main>
+    <nav><a href="../">00 · 스튜디오 시연</a>
+      <a href="index.html">01　첫 결제</a>
+      <b>02　생성 중 선택</b>
+      <a href="evidence.html">03　실측 기록</a>
+    </nav>
+    <h1>영상 조합 전에 편집으로 바꿀 수 있을까요?</h1>
+    <p>왼쪽은 혜택을 접은 뒤, 오른쪽은 바로 스위치를 눌러 보세요. 65% 시점으로 이동하면 전환 기회가 끝납니다.</p>
+    <div class="tools" aria-label="시연 시점">
+      <button data-stage="early">37%　디자인</button>
+      <button data-stage="late">65%　렌더링</button>
+      <button data-stage="done">완성</button>
+      <button data-stage="fail">생성 실패 예시</button>
+      <button id="reset">초기화</button>
+    </div>
+    <div class="twins"></div>
+    <div class="probe">
+      <div>
+        <b>이 시연에서 편집 스위치가 보이는지 직접 검사</b>
+        <small>각 스위치 안의 9개 지점을 검사합니다. 화면 밖 지점은 따로 표시합니다.</small>
+      </div>
+      <button id="probe">가림 직접 검사</button>
+    </div>
+    <div id="readout" role="status"></div>
+    <div class="explain">두 화면에서 상품과 선택지는 같습니다. 왼쪽은 배너가 스위치를 가렸던 상태를 재현합니다. 오른쪽은 할인 안내를 선택지 아래에 둡니다. 38×22px 스위치 영역만 비교합니다. 키보드로도 조작할 수 있습니다. 65%는 한 영상의 관찰값입니다.</div>
+    <footer>로컬 시연 · 실제 영상 제작, 설정 변경, 브라우저 알림 요청, 결제는 발생하지 않습니다.</footer>
+  </main>
+  <dialog aria-labelledby="question">
+    <h3 id="question">완성 전에 편집하시겠어요?</h3>
+    <p>미리보기를 선택하면 먼저 보고 편집할 수 있습니다. 이 작업에서 자동 완성으로 다시 바꿀 수 없습니다.</p>
+    <label style="display:flex;align-items:center;gap:7px;font-size:14px;padding:12px 8px;margin:12px 0;background:#f2f4f9;border-radius:9px">
+      <input type="checkbox" id="simulate" style="width:18px;height:18px" />
+      시연 옵션　·　확인 중 편집 기한 만료
+    </label>
+    <form method="dialog">
+      <button value="cancel" autofocus>자동 완성 유지</button>
+      <button value="edit" class="accent">미리보기 선택</button>
+    </form>
+  </dialog>
+  <script src="model.js"></script>
+  <script src="wait.js"></script>
+</body>
+</html>
