@@ -6,7 +6,8 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6?logo=typescript&logoColor=white)](tsconfig.json)
 [![Audit](https://img.shields.io/badge/npm%20audit-0%20vulnerabilities-16a34a)](#5-로컬-실행-및-검증)
 
-패스트뷰(Fastview) **Product Engineer** 사전 과제([쇼더스 ShortUs](https://shortus.viewus.co.kr/))의 개선 가설을 검증하기 위해 직접 설계·구현·배포한 인터랙티브 프로토타입입니다.
+쇼트폼 영상 제작 스튜디오의 전환·대기 UX 개선 가설을 검증하기 위해 구현한 인터랙티브 프로토타입입니다.
+*(열람 링크 전용 임시 공개 · 검색엔진 비노출 `noindex` · 검토 종료 후 비공개 전환 예정)*
 
 > **1클릭 라이브 체험 (설치·로그인 불필요)**
 > | 시연 화면 | 검증 가설 | 바로가기 |
