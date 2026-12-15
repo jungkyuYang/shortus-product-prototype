@@ -87,8 +87,8 @@ export const EXPERIMENT_SPECS: Record<
     relativeMde: 0.2,
     requiredSamplePerArm: estimateSampleSizePerArm(0.03, 0.2),
     guardrailMetrics: [
-      "배정 계정당 순매출과 요금제 구성",
-      "결제 후 14일 환불률 (마지막 배정 28일 뒤 확정)",
+      "요금제 구성과 배정 계정당 잠정 순매출, 미처리 환불 정산 후 순매출 재집계",
+      "마지막 배정 28일 뒤 첫 결제자 중 결제 후 14일 내 청약철회 신청률과 미처리 건수",
     ],
     rollbackCondition:
       "중복 차감·권한 오류·핵심 조작 가림은 즉시 원복. 과거 변동폭과 허용 손실로 사전 합의한 매출·환불 한도 위반 시 중단",

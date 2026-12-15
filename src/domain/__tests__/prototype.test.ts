@@ -307,6 +307,15 @@ describe("Bonus Feature Gates — 1:1 Presets, Pre-Publish Quality Gate, Unit Co
     expect(firstMonthRevenueDeltaKrw(1, 3)).toBe(6900);
   });
 
+  it("distinguishes withdrawal requests at day 28 from settled net revenue", () => {
+    const rules = EXPERIMENT_SPECS.monetization.guardrailMetrics.join(" ");
+    expect(rules).toContain("첫 결제자 중 결제 후 14일 내 청약철회 신청률");
+    expect(rules).toContain("마지막 배정 28일 뒤");
+    expect(rules).toContain("미처리");
+    expect(rules).toContain("정산 후");
+    expect(rules).not.toMatch(/28일 뒤 확정/);
+  });
+
   it("aligns monetization experiment with 12/14 policy separation (B->C price hint after A->B occlusion fix)", () => {
     expect(EXPERIMENT_SPECS.monetization.orthogonalityRule).toContain("B→C");
     expect(EXPERIMENT_SPECS.monetization.orthogonalityRule).not.toContain(
