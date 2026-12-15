@@ -9,7 +9,8 @@ main{max-width:1000px}nav,.tools,form{display:flex;gap:8px;align-items:center;fl
 header b i{color:#df492d}nav{flex-wrap:wrap}nav a,nav b{font-size:14px;text-decoration:none;padding:8px 13px;border-radius:9px;background:white;color:#303659;border:1px solid #dedfeb}nav b{background:#20263b;color:white}body{background:#f3f5f7;color:#162233}button[aria-pressed=true]{background:#d7f4e9;color:#075942;border-color:#8fcfb7}h2 b{background:#e8edf2;color:#26344b}article:nth-of-type(2) h2 b{background:#046951;color:#fff}article h2{padding:12px 16px;font-size:17px}article{border-radius:14px}.paper h2{line-height:1.4}nav a:hover{border-color:#00815f}button:focus-visible,a:focus-visible{outline:3px solid #2779cf}dialog{max-width:min(92%,420px)}@media(max-width:450px){nav a,nav b{font-size:12px;padding:6px 7px}nav{gap:4px}.body .row span{font-size:13px}}
 
 /* Unified Signal Blue + Deep Ink Design System (matching ShortUs.html) */
-body{background:#f8fafc;color:#0f172a}
+::selection{background:#dbeafe;color:#0f172a}
+body{background:#f8fafc;color:#0f172a;font-variant-numeric:tabular-nums}
 header{background:#ffffff;border-bottom:1px solid #e2e8f0}
 header b i{color:#2563eb}
 nav a,nav b{border-color:#dbe3ee;color:#334155;background:#ffffff}
