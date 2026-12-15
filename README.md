@@ -19,24 +19,27 @@
 
 ---
 
-## 1. 시연 녹화 (23초 전체 흐름)
+## 1. 시연 녹화 (20초 A/B 비교 전체 흐름)
 
-실제 배포된 GitHub Pages에서 **워터마크 비교 → 월간 요금 계산기 → 4항목 품질 검수 → 68% 정체 0-크레딧 복구 → 390px/1524px 가림 A/B 실시간 검사**까지 직접 동작시킨 녹화입니다.
+실제 배포된 GitHub Pages에서 **A(현재) → B(개선안) 즉시 전환 → A vs B 나란히 비교 & 매출 역전(ARPU) 시뮬레이터 → 월간 요금 계산기 → 390px/1524px 가림 판정 뱃지 및 9점 실시간 검사**까지 직접 동작시킨 녹화입니다.
 
 ![ShortUs Prototype Live Walkthrough](docs/demo-walkthrough.gif)
 
-> 고화질 원본 영상(H.264 MP4, 960×600, 24fps): [`docs/demo-walkthrough.mp4`](docs/demo-walkthrough.mp4)
+> 고화질 원본 영상(H.264 MP4, 960×634, 24fps): [`docs/demo-walkthrough.mp4`](docs/demo-walkthrough.mp4)
 
 ---
 
 ## 2. 핵심 화면 미리보기
 
+### A vs B 나란히 비교 · 체감 차이 · 매출 역전(ARPU) 시뮬레이터
+<img src="docs/05-ab-compare.png" alt="A vs B 이전 이후 화면 비교 및 ARPU 매출 역전 시뮬레이터" width="100%" />
+
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/01-studio-export.png" alt="스튜디오 완성 및 워터마크 비교" />
-      <br /><b>① 스튜디오 완성 · 최소 요금/재제작 안내 · 품질 게이트</b><br />
-      기존 워터마크 비교 토글을 보존하고 <code>Creator 월 8,900원부터 · 같은 대본 재제작 추가 차감 0</code>과 4항목 품질 검수를 통합했습니다.
+      <img src="docs/01-studio-export.png" alt="스튜디오 완성 및 A/B 즉시 전환 바" />
+      <br /><b>① 스튜디오 완성 · A/B 즉시 전환 · 품질 게이트</b><br />
+      상단 A/B 바로 <code>A · 현재(Before)</code>와 <code>B · 개선안(After)</code>을 1클릭 전환하며 <code>Creator 월 8,900원부터 · 같은 대본 추가 차감 0</code>과 4항목 품질 검수를 바로 체감할 수 있습니다.
     </td>
     <td width="50%">
       <img src="docs/02-plans-modal.png" alt="4주 제작량 계산기 및 단가 분리 요금 모달" />
@@ -46,14 +49,14 @@
   </tr>
   <tr>
     <td width="50%">
-      <img src="docs/03-occlusion-billing.png" alt="390px 모바일 요금표 A/B 가림 비교" />
-      <br /><b>③ 390px 모바일 요금표 보상 가림 A/B 검증</b><br />
-      하단 고정 퀘스트 카드가 Creator 가격·제거 조건을 순차 가리는 문제(A)를 목록 아래 배치(B)로 해소합니다.
+      <img src="docs/03-occlusion-billing.png" alt="390px 모바일 요금표 A/B 가림 비교 및 판정 뱃지" />
+      <br /><b>③ 390px 모바일 요금표 보상 가림 A/B &amp; 판정 뱃지</b><br />
+      하단 고정 퀘스트 카드가 Creator 가격·제거 조건을 가리는 문제(A)와 목록 아래 배치(B)의 차이를 실시간 판정 뱃지·결과 비교 카드로 보여줍니다.
     </td>
     <td width="50%">
       <img src="docs/04-occlusion-wait.png" alt="1524px 대기 중 배너 가림 A/B 및 9점 실시간 검사" />
       <br /><b>④ 1524px 대기 중 편집 스위치 가림 A/B &amp; 9점 실시간 검사</b><br />
-      배너를 선택지 아래로 옮겨 <code>도달 0/9 → 9/9</code>를 즉시 검증하고, 확인창 중 기한 만료(68초) 시 자동 완성을 안전하게 유지합니다.
+      배너를 선택지 아래로 옮겨 <code>도달 0/9 → 9/9</code>와 카드별 판정 안내를 즉시 검증하고, 확인창 중 기한 만료(68초) 시 자동 완성을 안전하게 유지합니다.
     </td>
   </tr>
 </table>
