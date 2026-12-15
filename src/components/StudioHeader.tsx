@@ -16,6 +16,11 @@ export function StudioHeader({
   onOpenInfo,
   onOpenLab,
 }: StudioHeaderProps) {
+  const standalone = location.protocol === "file:";
+  const demos =
+    standalone && !location.pathname.includes("/dist/")
+      ? "./public/occlusion-demo/"
+      : "./occlusion-demo/";
   return (
     <header>
       <div className="head">
@@ -45,16 +50,16 @@ export function StudioHeader({
       </div>
       <nav className="subnav" aria-label="프로토타입 시연 메뉴">
         <div className="subnav-inner">
-          <a className="active" aria-current="page" href="./">
+          <a
+            className="active"
+            aria-current="page"
+            href={standalone ? "./ShortUs.html" : "./"}
+          >
             00 · 스튜디오 · 요금 · 정체 복구
           </a>
-          <a href="./occlusion-demo/index.html">
-            01 · 390px 요금표 가림 검증
-          </a>
-          <a href="./occlusion-demo/wait.html">
-            02 · 1524px 대기 스위치 검증
-          </a>
-          <a href="./occlusion-demo/evidence.html">03 · 실측 데이터</a>
+          <a href={demos + "index.html"}>01 · 390px 요금표 가림 검증</a>
+          <a href={demos + "wait.html"}>02 · 1524px 대기 스위치 검증</a>
+          <a href={demos + "evidence.html"}>03 · 실측 데이터</a>
           <a
             className="repo-link"
             href="https://github.com/jungkyuYang/shortus-product-prototype"

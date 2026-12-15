@@ -41,15 +41,9 @@ export function LabSettingsDialog({
             })
           }
         >
-          <option value="control">
-            A · 현재 쇼더스 (Before · 가격/품질게이트 미노출)
-          </option>
-          <option value="compare">
-            B · 개선안 (After · Creator 최소 요금·0차감·품질게이트)
-          </option>
-          <option value="eta">
-            참고 · 단계별 예상 시간 표시 (H7 보류안)
-          </option>
+          <option value="control">A · 기본 안내</option>
+          <option value="compare">B · 최저 요금 한 줄 추가</option>
+          <option value="eta">참고 · 단계별 예상 시간 표시 (가정값)</option>
         </select>
       </label>
       <label>

@@ -1,10 +1,9 @@
 import { ArrowLeft, LockKeyhole, ShieldCheck } from "lucide-react";
 import {
   estimateCapacityUnitCostKrw,
-  estimateUnitCostKrw,
+  planFit,
   formatPlanPriceKrw,
   PLANS,
-  recommendPlanByWeeklyUploads,
   type PlanId,
 } from "../../domain/plans";
 
@@ -21,13 +20,18 @@ export function CheckoutConfirmDialog({
   onCompleteCheckout,
   onBackToPlans,
 }: CheckoutConfirmDialogProps) {
-  const recommendation = recommendPlanByWeeklyUploads(weeklyUploadCount);
   const selectedPlan = PLANS[selectedPlanId];
-  const effectiveShorts = Math.min(
-    selectedPlan.approxShortsPerMonth,
-    recommendation.monthlyShorts,
-  );
-
+  const fit = planFit(selectedPlanId, weeklyUploadCount);
+  if (fit.unitCost === null)
+    return (
+      <>
+        <h2>제작량을 확인해 주세요</h2>
+        <p>
+          목표 {fit.requested}편 중 약 {fit.missing}편이 부족해요.
+        </p>
+        <button onClick={onBackToPlans}>요금제 다시 선택</button>
+      </>
+    );
   return (
     <>
       <h2>결제 전 확인</h2>
@@ -40,12 +44,8 @@ export function CheckoutConfirmDialog({
         <p>
           월 {selectedPlan.monthlyCredits.toLocaleString("ko-KR")}크레딧 · 한도
           편당{" "}
-          {estimateCapacityUnitCostKrw(selectedPlanId).toLocaleString("ko-KR")}원
-          (내 {effectiveShorts}편 기준{" "}
-          {estimateUnitCostKrw(
-            selectedPlanId,
-            recommendation.monthlyShorts,
-          ).toLocaleString("ko-KR")}
+          {estimateCapacityUnitCostKrw(selectedPlanId).toLocaleString("ko-KR")}
+          원 (내 {fit.requested}편 기준 {fit.unitCost.toLocaleString("ko-KR")}
           원) · 매월 갱신 가정
         </p>
       </div>
@@ -69,7 +69,9 @@ interface CheckoutCompleteDialogProps {
   onClose: () => void;
 }
 
-export function CheckoutCompleteDialog({ onClose }: CheckoutCompleteDialogProps) {
+export function CheckoutCompleteDialog({
+  onClose,
+}: CheckoutCompleteDialogProps) {
   return (
     <>
       <ShieldCheck />

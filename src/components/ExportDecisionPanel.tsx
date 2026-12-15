@@ -34,7 +34,6 @@ interface ExportDecisionPanelProps {
   onTitleBlur: () => void;
   onToggleSafe: () => void;
   onRate: (value: number) => void;
-  onSwitchToCompare?: () => void;
 }
 
 export function ExportDecisionPanel({
@@ -60,7 +59,6 @@ export function ExportDecisionPanel({
   onTitleBlur,
   onToggleSafe,
   onRate,
-  onSwitchToCompare,
 }: ExportDecisionPanelProps) {
   const creatorPrice = formatPlanPriceKrw("creator");
   const quality = evaluatePrePublishQuality({
@@ -78,7 +76,7 @@ export function ExportDecisionPanel({
           : "무료 영상에는 ShortUs 표시가 포함됩니다."}
       </p>
       {!titleValid && (
-        <em>‘제목·자막 및 품질 검수’에서 영상 제목을 입력하세요.</em>
+        <em>‘제목·자막 및 시연 점검’에서 영상 제목을 입력하세요.</em>
       )}
       <div className="options" role="group" aria-label="저장 방식">
         <button
@@ -106,17 +104,15 @@ export function ExportDecisionPanel({
             <small>
               {!verified
                 ? "이용 조건을 확인하고 있어요"
-                : mode !== "control"
-                  ? "Creator · 구독 후 같은 대본 재제작 시 추가 차감 0"
-                  : "구독 후 이 영상을 다시 만들어야 해요"}
+                : "구독 후 같은 대본으로 다시 만들면 추가 차감 0"}
             </small>
           </div>
           <strong>
             {!verified
               ? "확인 중"
               : mode !== "control"
-                ? "월 " + creatorPrice + "부터"
-                : "요금표 보기"}
+                ? "Creator 월 " + creatorPrice + "부터"
+                : ""}
           </strong>
         </button>
       </div>
@@ -126,7 +122,7 @@ export function ExportDecisionPanel({
           disabled={!titleValid}
           onClick={onOpenPlans}
         >
-          Creator 요금 확인 <ArrowRight />
+          요금제 확인 <ArrowRight />
         </button>
       ) : (
         <button
@@ -151,79 +147,54 @@ export function ExportDecisionPanel({
         </button>
       )}
       {saving && <p className="note">22초 동안 이 탭을 열어 두세요.</p>}
-      <div aria-live="polite">
-        {notice && <p className="note">{notice}</p>}
-      </div>
-      {mode === "control" ? (
-        <div className="before-callout">
-          <div>
-            <b>A · 현재 쇼더스 기준 (Before)</b>
-            <small>
-              최소 요금(Creator 8,900원), 같은 대본 무료 재제작 조건, 게시 전
-              품질 검수가 보이지 않아 결제·게시를 망설이게 됩니다.
-            </small>
-          </div>
-          {onSwitchToCompare && (
-            <button
-              type="button"
-              className="link"
-              onClick={onSwitchToCompare}
+      <div aria-live="polite">{notice && <p className="note">{notice}</p>}</div>
+      <details open={!titleValid ? true : undefined}>
+        <summary>
+          <Subtitles />
+          제목·자막 및 시연 점검
+          <span className={"qbadge" + (quality.allPassed ? "" : " warn")}>
+            {quality.passedCount}/{quality.totalCount}{" "}
+            {quality.allPassed ? "통과" : "확인"}
+          </span>
+          <ChevronDown />
+        </summary>
+        <div className="qgate" aria-label="게시 전 품질 게이트">
+          {quality.items.map((item) => (
+            <div
+              key={item.id}
+              className={"qitem" + (item.passed ? "" : " fail")}
             >
-              A vs B 비교 <ArrowRight size={14} />
-            </button>
-          )}
+              <b>
+                {item.passed ? (
+                  <Check size={13} />
+                ) : (
+                  <TriangleAlert size={13} />
+                )}
+                {item.label}
+              </b>
+              <span>{item.detail}</span>
+            </div>
+          ))}
         </div>
-      ) : (
-        <details open={!titleValid ? true : undefined}>
-          <summary>
-            <Subtitles />
-            제목·자막 및 품질 검수
-            <span className={"qbadge" + (quality.allPassed ? "" : " warn")}>
-              {quality.passedCount}/{quality.totalCount}{" "}
-              {quality.allPassed ? "통과" : "확인"}
-            </span>
-            <ChevronDown />
-          </summary>
-          <div className="qgate" aria-label="게시 전 품질 게이트">
-            {quality.items.map((item) => (
-              <div
-                key={item.id}
-                className={"qitem" + (item.passed ? "" : " fail")}
-              >
-                <b>
-                  {item.passed ? (
-                    <Check size={13} />
-                  ) : (
-                    <TriangleAlert size={13} />
-                  )}
-                  {item.label}
-                </b>
-                <span>{item.detail}</span>
-              </div>
-            ))}
-          </div>
-          <TitleField
-            title={title}
-            disabled={saving}
-            isValid={titleValid}
-            onChange={onTitleChange}
-            onBlur={onTitleBlur}
-          />
-          <button
-            type="button"
-            disabled={saving}
-            className="link"
-            onClick={onToggleSafe}
-          >
-            {safe ? "자막 위치를 하단으로 이동" : "자막을 안전 영역으로 올리기"}
-          </button>
-          {!captionValid && (
-            <em>아래쪽 자막이 영상 표시와 겹칠 수 있어요.</em>
-          )}
-        </details>
-      )}
+        <TitleField
+          title={title}
+          disabled={saving}
+          isValid={titleValid}
+          onChange={onTitleChange}
+          onBlur={onTitleBlur}
+        />
+        <button
+          type="button"
+          disabled={saving}
+          className="link"
+          onClick={onToggleSafe}
+        >
+          {safe ? "자막 위치를 하단으로 이동" : "자막을 안전 영역으로 올리기"}
+        </button>
+        {!captionValid && <em>아래쪽 자막이 영상 표시와 겹칠 수 있어요.</em>}
+      </details>
       <div className="survey">
-        <span>제작 과정이 어땠나요? · 5점 만점</span>
+        <span>원하는 대로 제작할 수 있었나요? · 1~5점</span>
         {rating ? (
           <button className="link" onClick={() => onRate(0)}>
             {rating}점 · 변경
@@ -231,11 +202,7 @@ export function ExportDecisionPanel({
         ) : (
           <div>
             {[1, 2, 3, 4, 5].map((n) => (
-              <button
-                key={n}
-                aria-label={n + "점"}
-                onClick={() => onRate(n)}
-              >
+              <button key={n} aria-label={n + "점"} onClick={() => onRate(n)}>
                 {n}
               </button>
             ))}

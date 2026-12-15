@@ -8,6 +8,8 @@ import {
 } from "../media/shortPreviewRenderer";
 
 interface VideoStageProps {
+  presetId: string;
+  focusScene?: number;
   badgeLabel: string;
   title: string;
   sceneCaptions: string[];
@@ -26,6 +28,8 @@ const DEFAULT_PREVIEW_TIME = 2;
  * so scrubbing/playback never re-renders the surrounding App state tree.
  */
 export function VideoStage({
+  presetId,
+  focusScene,
   badgeLabel,
   title,
   sceneCaptions,
@@ -50,16 +54,23 @@ export function VideoStage({
   }, [resetTick]);
 
   useEffect(() => {
+    if (focusScene !== undefined) {
+      setPlaying(false);
+      setTime(5.5 * focusScene + 1);
+    }
+  }, [focusScene]);
+  useEffect(() => {
     const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
     renderPreviewFrame(ctx, {
       timeSeconds: time,
+      presetId,
       title,
       sceneCaptions,
       showWatermark,
       isSafeZoneEnabled,
     });
-  }, [time, title, sceneCaptions, showWatermark, isSafeZoneEnabled]);
+  }, [time, presetId, title, sceneCaptions, showWatermark, isSafeZoneEnabled]);
 
   useEffect(() => {
     if (!playing) return;
@@ -95,7 +106,13 @@ export function VideoStage({
       </div>
       <div className="stage">
         <canvas
-          aria-label="해안 열차 일러스트 영상"
+          aria-label={
+            presetId === "ai-qa-loop"
+              ? "테크 브리핑 영상"
+              : presetId === "shortus-creator"
+                ? "크리에이터 편집 예시 영상"
+                : "해안 열차 일러스트 영상"
+          }
           width={PREVIEW_WIDTH}
           height={PREVIEW_HEIGHT}
           ref={canvasRef}

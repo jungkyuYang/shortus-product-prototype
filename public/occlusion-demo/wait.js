@@ -57,7 +57,7 @@
       return '<p>영상 조합이 시작되어 편집 전환이 끝났어요.</p>';
     }
     if (cardState.mode === 'edit') {
-      return '<p>완성 전 미리보기를 준비한 뒤 편집을 이어갑니다.</p>';
+      return '<p><a href="' + (location.protocol === 'file:' ? (location.pathname.includes('/public/occlusion-demo/') ? '../../ShortUs.html' : '../ShortUs.html') : '../') + '?edit=1" style="display:inline-block;color:#1749b0;font-weight:800;padding:7px 0">장면별 자막 편집하기 →</a></p>';
     }
     if (cardState.mode === 'done') {
       return '<p>22.4초 · 5크레딧 사용 · 남은 40크레딧</p>';

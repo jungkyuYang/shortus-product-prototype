@@ -313,11 +313,62 @@ describe("Bonus Feature Gates — 1:1 Presets, Pre-Publish Quality Gate, Unit Co
 
   it("aligns monetization experiment with 12/14 policy separation (B->C price hint after A->B occlusion fix)", () => {
     expect(EXPERIMENT_SPECS.monetization.orthogonalityRule).toContain("B→C");
-    expect(EXPERIMENT_SPECS.monetization.orthogonalityRule).not.toContain("워터마크 비교 UI만");
+    expect(EXPERIMENT_SPECS.monetization.orthogonalityRule).not.toContain(
+      "워터마크 비교 UI만",
+    );
     expect(EXPERIMENT_SPECS.monetization.primaryMetric).toContain("14일");
-    expect(EXPERIMENT_SPECS.monetization.guardrailMetrics.join(" ")).toContain("28일");
-    expect(EXPERIMENT_SPECS.monetization.guardrailMetrics.join(" ")).not.toContain("21일");
-    expect(EXPERIMENT_SPECS.monetization.guardrailMetrics.join(" ")).not.toContain("< 15%");
-    expect(EXPERIMENT_SPECS.activation.guardrailMetrics.join(" ")).not.toContain("< 1%");
+    expect(EXPERIMENT_SPECS.monetization.guardrailMetrics.join(" ")).toContain(
+      "28일",
+    );
+    expect(
+      EXPERIMENT_SPECS.monetization.guardrailMetrics.join(" "),
+    ).not.toContain("21일");
+    expect(
+      EXPERIMENT_SPECS.monetization.guardrailMetrics.join(" "),
+    ).not.toContain("< 15%");
+    expect(
+      EXPERIMENT_SPECS.activation.guardrailMetrics.join(" "),
+    ).not.toContain("< 1%");
+  });
+});
+
+import { planFit as fit } from "../plans";
+import { captionIssue as issue } from "../qualityGate";
+describe("제작량과 편집 피드백", () => {
+  it("80편을 16편으로 바꾸지 않는다", () => {
+    expect(fit("creator", 20)).toEqual({
+      requested: 80,
+      missing: 64,
+      unitCost: null,
+    });
+    expect(fit("studio", 20).unitCost).toBe(1238);
+  });
+  it("12편 단가와 한도 직후의 부족분을 구분한다", () => {
+    expect(fit("creator", 3).unitCost).toBe(742);
+    expect(fit("creator", 4).missing).toBe(0);
+    expect(fit("creator", 5).missing).toBe(4);
+    expect(fit("pro", 12).missing).toBe(7);
+  });
+  it("빈 장면을 4장면 정상으로 표시하지 않는다", () => {
+    for (const script of [
+      "비 오는 날의 서울입니다.",
+      "첫째.둘째.셋째.",
+      "1.2.3.4.5",
+    ]) {
+      const r = evaluatePrePublishQuality({
+        title: "서울",
+        script,
+        safeZone: true,
+        actualDeducted: 5,
+      });
+      expect(r.allPassed).toBe(false);
+    }
+  });
+  it("수정한 자막 네 개를 누락 없이 보존한다", () => {
+    const lines = ["장면 하나", "두 번째 수정", "세 번째", "끝"];
+    expect(issue(lines)).toBe("");
+    expect(splitScenesForPreview(lines.join("\n"))).toEqual(lines);
+    expect(issue([" ", "하나", "둘", "셋"])).toBeTruthy();
+    expect(issue(["가".repeat(24), "하나", "둘", "셋"])).toBeTruthy();
   });
 });

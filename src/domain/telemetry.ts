@@ -59,11 +59,11 @@ export const EXPERIMENT_SPECS: Record<
   activation: {
     assignmentUnit: "assigned_user_itt",
     orthogonalityRule:
-      "첫 생성 진입 시 배정. 편집 스위치는 양쪽 모두 노출하고 재시도 전 비용 안내만 변경",
+      "첫 생성 진입 시 배정. 가림을 공통 해소하고 편집 전환 안내에 편집 가능한 시점만 추가",
     primaryMetric:
       "24시간 내 첫 완료 화면 도달률 (render_complete_seen / assigned_user, ITT)",
     leadingProxyMetric:
-      "대기 중 선행 편집 참여율 (wait_title_edit / assigned_user)",
+      "완성 전 편집 적용률 (wait_edit_applied / assigned_user)",
     baselineAssumption: 0.55,
     relativeMde: 0.1,
     requiredSamplePerArm: estimateSampleSizePerArm(0.55, 0.1),

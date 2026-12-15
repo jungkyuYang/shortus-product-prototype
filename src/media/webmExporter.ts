@@ -6,6 +6,7 @@ import {
 } from "./shortPreviewRenderer";
 
 export interface SilentWebmExportParams {
+  presetId: string;
   title: string;
   sceneCaptions: string[];
   isSafeZoneEnabled: boolean;
@@ -17,6 +18,7 @@ export interface SilentWebmExportParams {
  * with zero external API calls.
  */
 export async function exportSilentPreviewWebm({
+  presetId,
   title,
   sceneCaptions,
   isSafeZoneEnabled,
@@ -48,6 +50,7 @@ export async function exportSilentPreviewWebm({
       );
       renderPreviewFrame(ctx, {
         timeSeconds: elapsedSeconds,
+        presetId,
         title,
         sceneCaptions,
         showWatermark: true,

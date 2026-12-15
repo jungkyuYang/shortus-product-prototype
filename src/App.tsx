@@ -7,6 +7,7 @@ import {
   Plus,
   TriangleAlert,
 } from "lucide-react";
+import { CaptionEditor } from "./components/CaptionEditor";
 import { AppDialogs } from "./components/AppDialogs";
 import { ExperimentComparePanel } from "./components/ExperimentComparePanel";
 import { ExperimentModeBar } from "./components/ExperimentModeBar";
@@ -24,7 +25,7 @@ export function App() {
     <>
       <StudioHeader
         remainingCredits={studio.renderState.remainingCredits}
-        isLabDisabled={studio.isExporting || studio.isWaiting}
+        isLabDisabled={studio.editing || studio.isExporting || studio.isWaiting}
         onOpenInfo={() => studio.openDialog("info")}
         onOpenLab={studio.openLabDialog}
       />
@@ -34,7 +35,7 @@ export function App() {
             <Film />내 작업 <i>/</i> <b>{studio.title || "제목 없음"}</b>
           </div>
           <div className="project-actions">
-            {studio.isCompleted && (
+            {studio.isCompleted && !studio.editing && (
               <button
                 type="button"
                 className="stall-trigger"
@@ -60,7 +61,7 @@ export function App() {
         <ExperimentModeBar
           viewMode={studio.viewMode}
           variant={studio.variant}
-          isLocked={studio.isExporting || studio.isWaiting}
+          isLocked={studio.editing || studio.isExporting || studio.isWaiting}
           onSelectViewMode={studio.switchViewMode}
         />
 
@@ -73,7 +74,11 @@ export function App() {
         ) : (
           <section className="studio">
             <VideoStage
-              badgeLabel={studio.previewBadgeLabel}
+              presetId={studio.activePresetId}
+              focusScene={studio.editing ? studio.scene : undefined}
+              badgeLabel={
+                studio.editing ? "자막 미리보기" : studio.previewBadgeLabel
+              }
               title={studio.title}
               sceneCaptions={studio.sceneCaptions}
               showWatermark={!studio.showCleanPreview}
@@ -112,8 +117,29 @@ export function App() {
                     ? "50크레딧 보유"
                     : "아직 차감되지 않았어요"}
               </div>
-              <h1>{studio.editorHeading}</h1>
-              {studio.isIdle ? (
+              <h1>
+                {studio.editing ? "장면별 자막 편집" : studio.editorHeading}
+              </h1>
+              {!studio.editing &&
+                !studio.isIdle &&
+                (studio.isCompleted ||
+                  (studio.isRendering &&
+                    studio.renderState.stageIndex < 3 &&
+                    !studio.renderState.retryCount)) && (
+                  <button
+                    className="cut-trigger"
+                    disabled={studio.isExporting || !studio.isTitleValid}
+                    onClick={studio.openEditor}
+                  >
+                    {studio.isCompleted
+                      ? "장면별 자막 수정"
+                      : "완성 전에 미리 보고 편집"}{" "}
+                    <span>→</span>
+                  </button>
+                )}
+              {studio.editing ? (
+                <CaptionEditor studio={studio} />
+              ) : studio.isIdle ? (
                 <ScriptEditorPanel
                   activePresetId={studio.activePresetId}
                   title={studio.title}
@@ -168,7 +194,6 @@ export function App() {
                   onTitleBlur={() => studio.recordEvent("title_edit")}
                   onToggleSafe={studio.toggleSafeZone}
                   onRate={studio.setSatisfactionRating}
-                  onSwitchToCompare={() => studio.switchViewMode("sideBySide")}
                 />
               )}
             </div>

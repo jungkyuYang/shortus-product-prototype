@@ -56,7 +56,8 @@ export function RenderProgressPanel({
         <>
           <p>
             작성한 내용과 잔액 {state.remainingCredits}크레딧이 유지됩니다. 같은
-            작업에서 다시 시도하세요.
+            작업의 재시도는 추가 0크레딧입니다. 완성 시에만 5크레딧이 차감됩니다
+            (예상 잔액 {state.remainingCredits - 5}).
           </p>
           <button className="btn primary" onClick={onRetry}>
             <RotateCcw />

@@ -14,13 +14,11 @@ export function ExperimentModeBar({
   onSelectViewMode,
 }: ExperimentModeBarProps) {
   const hintCopy =
-    viewMode === "before"
-      ? "현재 화면: Creator 8,900원·무료 재제작 조건·품질 검수가 보이지 않습니다."
-      : viewMode === "after"
-        ? variant === "eta"
-          ? "개선 화면(H7 보류안 단계별 예상 시간 포함): 최소 요금·0차감 재제작 조건·4항목 품질 검수를 통합했습니다."
-          : "개선 화면: 최소 요금·0차감 재제작 조건·4항목 품질 검수를 통합했습니다."
-        : "이전/이후 화면 차이, 실험 지표(14일 ITT), 매출 역전 가드레일을 한눈에 비교합니다.";
+    viewMode === "sideBySide"
+      ? "구독 수와 첫 달 요금 합계가 어떻게 달라지는지 확인하세요."
+      : variant === "eta"
+        ? "예상 시간은 예시입니다."
+        : "같은 영상으로 저장 조건을 비교해 보세요. 실제 결제는 진행되지 않습니다.";
 
   return (
     <div className="ab-bar" role="tablist" aria-label="A/B 비교 모드">
@@ -33,7 +31,7 @@ export function ExperimentModeBar({
           disabled={isLocked}
           onClick={() => onSelectViewMode("before")}
         >
-          <span className="dot" />A · 현재 쇼더스 (Before)
+          <span className="dot" />A · 기본 안내
         </button>
         <button
           type="button"
@@ -43,7 +41,7 @@ export function ExperimentModeBar({
           disabled={isLocked}
           onClick={() => onSelectViewMode("after")}
         >
-          <span className="dot" />B · 개선안 (After)
+          <span className="dot" />B · 요금 안내
         </button>
         <button
           type="button"
@@ -53,7 +51,7 @@ export function ExperimentModeBar({
           disabled={isLocked}
           onClick={() => onSelectViewMode("sideBySide")}
         >
-          A vs B 나란히 비교 · 가드레일
+          나란히 비교 · 매출 계산
         </button>
       </div>
       <span className="ab-hint">{hintCopy}</span>

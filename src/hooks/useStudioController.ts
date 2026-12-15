@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useReducer, useState } from "react";
-import type { PlanId } from "../domain/plans";
+import { recommendPlanByWeeklyUploads, type PlanId } from "../domain/plans";
 import { SCRIPT_PRESETS, type ScriptPreset } from "../domain/presets";
-import { isValidTitle, splitScenesForPreview } from "../domain/qualityGate";
+import {
+  rawScenes,
+  isValidTitle,
+  splitScenesForPreview,
+} from "../domain/qualityGate";
 import {
   createInitialRenderState,
   RENDER_STAGES,
@@ -20,7 +24,10 @@ import type {
 const DEMO_STAGE_INTERVAL_MS = 1800;
 const MAX_TELEMETRY_LOG_ENTRIES = 50;
 
+const startEditing = new URLSearchParams(location.search).get("edit") === "1";
 function createCompletedExampleState() {
+  if (startEditing)
+    return transitionRenderState(createInitialRenderState(), { type: "START" });
   return transitionRenderState(
     transitionRenderState(createInitialRenderState(), { type: "START" }),
     { type: "COMPLETE", actualCredits: 5 },
@@ -40,6 +47,9 @@ export function useStudioController() {
   const [activePresetId, setActivePresetId] = useState(SCRIPT_PRESETS[0].id);
   const [title, setTitle] = useState(SCRIPT_PRESETS[0].title);
   const [scriptText, setScriptText] = useState(SCRIPT_PRESETS[0].script);
+  const [editing, setEditing] = useState(startEditing);
+  const [scene, setScene] = useState(0);
+  const [draft, setDraft] = useState(() => rawScenes(SCRIPT_PRESETS[0].script));
   const [isSafeZoneEnabled, setIsSafeZoneEnabled] = useState(true);
   const [variant, setVariant] = useState<ExperimentVariant>("compare");
   const [viewMode, setViewMode] = useState<StudioViewMode>("after");
@@ -71,12 +81,11 @@ export function useStudioController() {
   const isWaiting = !isIdle && !isCompleted;
   const currentStage = RENDER_STAGES[renderState.stageIndex];
   const sceneCaptions = useMemo(
-    () => splitScenesForPreview(scriptText),
-    [scriptText],
+    () => (editing ? draft : splitScenesForPreview(scriptText)),
+    [editing, draft, scriptText],
   );
   // Preserves H7 eta variant parity: non-control variants keep After export behavior.
-  const canCompareWatermark =
-    isCreatorEntitlementVerified && variant !== "control" && isCompleted;
+  const canCompareWatermark = isCreatorEntitlementVerified && isCompleted;
   const showCleanPreview = canCompareWatermark && isCleanPreviewSelected;
   const isExporting = exportProgressPercent !== null;
   const isTitleValid = isValidTitle(title);
@@ -100,8 +109,8 @@ export function useStudioController() {
   };
 
   useEffect(() => {
-    if (!isRendering) return;
-    const timerId = setTimeout(() => {
+    if (!isRendering || editing || activeDialog) return;
+    const timerId = window.setTimeout(() => {
       if (
         renderState.stageIndex === 2 &&
         !renderState.retryCount &&
@@ -123,6 +132,8 @@ export function useStudioController() {
     }, DEMO_STAGE_INTERVAL_MS);
     return () => clearTimeout(timerId);
   }, [
+    editing,
+    activeDialog,
     renderState.status,
     renderState.stageIndex,
     renderState.retryCount,
@@ -180,7 +191,33 @@ export function useStudioController() {
     recordEvent("render_stall", "1click_demo_0_credit");
   }
 
+  function openEditor() {
+    const lines = rawScenes(scriptText);
+    setDraft(Array.from({ length: 4 }, (_, i) => lines[i] ?? ""));
+    setScene(0);
+    setIsCleanPreviewSelected(false);
+    setPauseTick((t) => t + 1);
+    setEditing(true);
+    recordEvent("edit_open");
+  }
+  function closeEditor(apply: boolean) {
+    if (apply) {
+      setScriptText(draft.map((s) => s.trim()).join("\n"));
+      setIsSafeZoneEnabled(true);
+      setExportNotice("");
+    }
+    setEditing(false);
+    setResetTick((t) => t + 1);
+    recordEvent(
+      apply
+        ? isCompleted
+          ? "export_edit_applied"
+          : "wait_edit_applied"
+        : "edit_cancelled",
+    );
+  }
   function resetDemo() {
+    setEditing(false);
     dispatchRender({ type: "RESET" });
     setIsCleanPreviewSelected(false);
     setIsSafeZoneEnabled(true);
@@ -200,6 +237,7 @@ export function useStudioController() {
     recordEvent("free_export_started");
     try {
       await exportSilentPreviewWebm({
+        presetId: activePresetId,
         title,
         sceneCaptions,
         isSafeZoneEnabled,
@@ -238,6 +276,13 @@ export function useStudioController() {
           : "제작이 중단됐어요";
 
   return {
+    editing,
+    scene,
+    setScene,
+    draft,
+    setDraft,
+    openEditor,
+    closeEditor,
     renderState,
     dispatchRender,
     activePresetId,
@@ -301,7 +346,9 @@ export function useStudioController() {
       recordEvent("preview_without_mark");
     },
     openPlansDialog: (source?: string) => {
-      setSelectedPlanId("creator");
+      setSelectedPlanId(
+        recommendPlanByWeeklyUploads(weeklyUploadCount).recommendedPlan,
+      );
       openDialog("plan");
       recordEvent("plans_open", source);
     },

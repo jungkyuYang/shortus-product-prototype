@@ -115,5 +115,11 @@
     </div>
     <footer>화면 관찰 기록 · 운영 전환율과 만족도 효과는 미측정입니다.</footer>
   </main>
+<script>
+  if (location.protocol === 'file:') {
+    const destination = location.pathname.includes('/public/occlusion-demo/') ? '../../ShortUs.html' : '../ShortUs.html';
+    for (const a of document.querySelectorAll('a[href="../"]')) a.href = destination;
+  }
+</script>
 </body>
 </html>
