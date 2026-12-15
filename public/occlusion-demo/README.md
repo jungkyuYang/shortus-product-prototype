@@ -28,7 +28,7 @@ node test.cjs
 
 ## 3. 파일 구성
 
-- `index.html`: 첫 결제(A/B 퀘스트 팝업 위치, B/C 최소 요금 안내) 시연
+- `index.html`, `billing.js`: 첫 결제(A/B 퀘스트 팝업 위치, B/C 최소 요금 안내) 시연
 - `wait.html`, `wait.js`: 생성 중 편집 전환(A/B 플로팅 Pro 팝업 배치, 9점 실시간 가림 검사, 기한 만료 분기) 시연
 - `model.js`: 브라우저·Node 공용 순수 도메인 상태 머신 및 가시성·매출 계산 모듈
 - `test.cjs`: 무의존성 Node 단위 테스트 (8건)
