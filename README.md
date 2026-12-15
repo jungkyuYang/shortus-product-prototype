@@ -80,31 +80,42 @@
 
 ```mermaid
 flowchart LR
-  subgraph UI["React 19 + TypeScript UI (src/)"]
-    App["App.tsx<br/>통합 내비 · 상태 오케스트레이션"]
-    Stage["VideoStage.tsx<br/>60fps Canvas 격리 · 22초 WebM"]
-    Panels["Script / Render / Export / Dialogs"]
+  subgraph UI["React 19 + TypeScript UI (src/components/)"]
+    App["App.tsx<br/>조합 루트 · Header · ModeBar"]
+    Hook["hooks/useStudioController.ts<br/>상태·타이머·텔레메트리 제어"]
+    Stage["VideoStage.tsx<br/>60fps Canvas 격리"]
+    Panels["Script / Render / Export<br/>dialogs/* (4개 모달 분리)"]
+  end
+
+  subgraph Media["Canvas & WebM Adapter (src/media/)"]
+    Renderer["shortPreviewRenderer.ts<br/>4장면 540×960 결정적 렌더"]
+    Exporter["webmExporter.ts<br/>22초 무음 WebM 저장"]
   end
 
   subgraph Domain["Pure Domain Layer (src/domain/)"]
-    Plans["plans.ts<br/>4티어 단가 · ARPU 역전 계산"]
-    Machine["renderMachine.ts<br/>정체 0차감 · 완료 1회 차감"]
-    Gate["qualityGate.ts<br/>제목·23자·자막 안전영역 검수"]
-    Tele["telemetry.ts<br/>이벤트 로그 · 표본 크기 산출"]
+    Plans["plans.ts<br/>4티어 단가·포맷·ARPU 역전"]
+    Machine["renderMachine.ts<br/>정체 0차감·완료 1회 차감"]
+    Gate["qualityGate.ts<br/>제목·대본·장면분할·안전영역"]
+    Tele["telemetry.ts<br/>이벤트 로그·표본 크기 산출"]
   end
 
   subgraph Verifier["Occlusion A/B Verifier (public/occlusion-demo/)"]
-    Billing["index.html<br/>390px 요금표 A/B · B/C"]
-    Wait["wait.html + model.js<br/>1524px 9점 검사 · 기한 분기"]
+    Billing["index.html + billing.js<br/>390px 요금표 A/B · B/C"]
+    Wait["wait.html + wait.js + model.js<br/>1524px 9점 검사 · 기한 분기"]
     CSV["billing / switches / timeline CSV"]
   end
 
+  App --> Hook
   App --> Stage
   App --> Panels
+  Stage --> Renderer
+  Hook --> Exporter
+  Exporter --> Renderer
+  Hook --> Machine
+  Hook --> Gate
+  Hook --> Tele
   Panels --> Plans
-  App --> Machine
   Panels --> Gate
-  App --> Tele
   App -.->|상단 내비| Billing
   App -.->|상단 내비| Wait
   Wait --> CSV

@@ -1,3 +1,8 @@
+export const MAX_TITLE_CODE_POINTS = 38;
+export const MAX_SCRIPT_CODE_POINTS = 20_000;
+export const MAX_SCENE_CAPTION_CODE_POINTS = 23;
+export const PREVIEW_SCENE_COUNT = 4;
+
 export interface QualityCheckItem {
   id: "title" | "caption_safe" | "caption_clip" | "credit_once";
   label: string;
@@ -13,14 +18,31 @@ export interface QualityGateReport {
   clippedScenes: number[];
 }
 
+export function isValidTitle(title: string): boolean {
+  return (
+    title.trim().length > 0 &&
+    Array.from(title).length <= MAX_TITLE_CODE_POINTS
+  );
+}
+
+export function isValidScript(script: string): boolean {
+  return (
+    script.trim().length > 0 &&
+    Array.from(script).length <= MAX_SCRIPT_CODE_POINTS
+  );
+}
+
 export function splitScenesForPreview(script: string): string[] {
-  const parts = script
+  const sentences = script
     .split(/[.!?。\n]+/)
-    .map((v) => v.trim())
+    .map((sentence) => sentence.trim())
     .filter(Boolean);
-  return Array.from({ length: 4 }, (_, i) => {
-    const chars = Array.from(parts[i] || "");
-    return chars.slice(0, 23).join("") + (chars.length > 23 ? "…" : "");
+  return Array.from({ length: PREVIEW_SCENE_COUNT }, (_, index) => {
+    const codePoints = Array.from(sentences[index] || "");
+    return (
+      codePoints.slice(0, MAX_SCENE_CAPTION_CODE_POINTS).join("") +
+      (codePoints.length > MAX_SCENE_CAPTION_CODE_POINTS ? "…" : "")
+    );
   });
 }
 
@@ -35,16 +57,17 @@ export function evaluatePrePublishQuality(params: {
   safeZone: boolean;
   actualDeducted: number;
 }): QualityGateReport {
-  const titleLen = Array.from(params.title.trim()).length;
-  const titlePassed = titleLen > 0 && Array.from(params.title).length <= 38;
+  const titlePassed = isValidTitle(params.title);
 
-  const rawParts = params.script
+  const rawSentences = params.script
     .split(/[.!?。\n]+/)
-    .map((v) => v.trim())
+    .map((sentence) => sentence.trim())
     .filter(Boolean);
   const clippedScenes: number[] = [];
-  for (let i = 0; i < Math.min(4, rawParts.length); i++) {
-    if (Array.from(rawParts[i]).length > 23) clippedScenes.push(i + 1);
+  for (let i = 0; i < Math.min(PREVIEW_SCENE_COUNT, rawSentences.length); i++) {
+    if (Array.from(rawSentences[i]).length > MAX_SCENE_CAPTION_CODE_POINTS) {
+      clippedScenes.push(i + 1);
+    }
   }
   const clipPassed = clippedScenes.length === 0;
   const creditPassed =

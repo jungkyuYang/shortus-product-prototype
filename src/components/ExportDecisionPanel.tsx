@@ -6,12 +6,13 @@ import {
   Subtitles,
   TriangleAlert,
 } from "lucide-react";
+import { formatPlanPriceKrw } from "../domain/plans";
 import { evaluatePrePublishQuality } from "../domain/qualityGate";
-import { formatPriceKrw, type Variant } from "../types";
+import type { ExperimentVariant } from "../types";
 import { TitleField } from "./TitleField";
 
 interface ExportDecisionPanelProps {
-  mode: Variant;
+  mode: ExperimentVariant;
   verified: boolean;
   canCompare: boolean;
   showClean: boolean;
@@ -61,7 +62,7 @@ export function ExportDecisionPanel({
   onRate,
   onSwitchToCompare,
 }: ExportDecisionPanelProps) {
-  const creatorPrice = formatPriceKrw("creator");
+  const creatorPrice = formatPlanPriceKrw("creator");
   const quality = evaluatePrePublishQuality({
     title,
     script: body,

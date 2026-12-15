@@ -179,15 +179,3 @@ export function transitionRenderState(
       return createInitialRenderState(state.initialCredits);
   }
 }
-
-export const validScript = (value: string) =>
-  Boolean(value.trim()) && Array.from(value).length <= 20000;
-export function runQualityGate(title: string, safe: boolean) {
-  return [
-    {
-      id: "title",
-      passed: title.trim().length > 0 && Array.from(title).length <= 38,
-    },
-    { id: "caption", passed: safe },
-  ];
-}

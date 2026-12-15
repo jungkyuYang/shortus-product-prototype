@@ -1,20 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, VolumeX } from "lucide-react";
-import { frame } from "../film";
+import {
+  PREVIEW_DURATION_SECONDS,
+  PREVIEW_HEIGHT,
+  PREVIEW_WIDTH,
+  renderPreviewFrame,
+} from "../media/shortPreviewRenderer";
 
 interface VideoStageProps {
   badgeLabel: string;
   title: string;
-  clips: string[];
+  sceneCaptions: string[];
   showWatermark: boolean;
-  safe: boolean;
+  isSafeZoneEnabled: boolean;
   /** Increment to pause playback from parent actions (e.g. opening a modal or saving). */
   pauseTick: number;
   /** Increment to seek back to the default preview frame (2s) and pause. */
   resetTick: number;
 }
 
-const DURATION_SECONDS = 22;
 const DEFAULT_PREVIEW_TIME = 2;
 
 /**
@@ -24,9 +28,9 @@ const DEFAULT_PREVIEW_TIME = 2;
 export function VideoStage({
   badgeLabel,
   title,
-  clips,
+  sceneCaptions,
   showWatermark,
-  safe,
+  isSafeZoneEnabled,
   pauseTick,
   resetTick,
 }: VideoStageProps) {
@@ -48,8 +52,14 @@ export function VideoStage({
   useEffect(() => {
     const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
-    frame(ctx, time, title, clips, showWatermark, safe);
-  }, [time, title, clips, showWatermark, safe]);
+    renderPreviewFrame(ctx, {
+      timeSeconds: time,
+      title,
+      sceneCaptions,
+      showWatermark,
+      isSafeZoneEnabled,
+    });
+  }, [time, title, sceneCaptions, showWatermark, isSafeZoneEnabled]);
 
   useEffect(() => {
     if (!playing) return;
@@ -57,8 +67,8 @@ export function VideoStage({
     let rafId = 0;
     const tick = () => {
       const next = (performance.now() - startedAt) / 1000;
-      setTime(Math.min(next, DURATION_SECONDS));
-      if (next >= DURATION_SECONDS) {
+      setTime(Math.min(next, PREVIEW_DURATION_SECONDS));
+      if (next >= PREVIEW_DURATION_SECONDS) {
         setPlaying(false);
       } else {
         rafId = requestAnimationFrame(tick);
@@ -69,7 +79,7 @@ export function VideoStage({
   }, [playing]);
 
   const togglePlayback = () => {
-    if (time >= DURATION_SECONDS) setTime(0);
+    if (time >= PREVIEW_DURATION_SECONDS) setTime(0);
     setPlaying((prev) => !prev);
   };
 
@@ -86,8 +96,8 @@ export function VideoStage({
       <div className="stage">
         <canvas
           aria-label="해안 열차 일러스트 영상"
-          width="540"
-          height="960"
+          width={PREVIEW_WIDTH}
+          height={PREVIEW_HEIGHT}
           ref={canvasRef}
         />
         <button
@@ -106,7 +116,7 @@ export function VideoStage({
         <input
           type="range"
           min={0}
-          max={DURATION_SECONDS}
+          max={PREVIEW_DURATION_SECONDS}
           step={0.05}
           value={time}
           onChange={(e) => {

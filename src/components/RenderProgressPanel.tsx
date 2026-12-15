@@ -1,12 +1,12 @@
 import { RotateCcw } from "lucide-react";
 import type { CreditRenderState, RenderStage } from "../domain/renderMachine";
-import type { Variant } from "../types";
+import type { ExperimentVariant } from "../types";
 import { TitleField } from "./TitleField";
 
 interface RenderProgressPanelProps {
   state: CreditRenderState;
   stage: RenderStage;
-  mode: Variant;
+  variant: ExperimentVariant;
   title: string;
   titleValid: boolean;
   saving: boolean;
@@ -18,7 +18,7 @@ interface RenderProgressPanelProps {
 export function RenderProgressPanel({
   state,
   stage,
-  mode,
+  variant,
   title,
   titleValid,
   saving,
@@ -40,7 +40,7 @@ export function RenderProgressPanel({
         </div>
         <p aria-live="polite">
           {running
-            ? mode === "eta"
+            ? variant === "eta"
               ? "약 " + stage.etaSeconds + "초 남음 · 예시 추정치"
               : "제작 진행 중"
             : state.status === "failed"

@@ -3,18 +3,19 @@ import {
   estimateCapacityUnitCostKrw,
   estimateUnitCostKrw,
   firstMonthRevenueDeltaKrw,
+  formatPlanPriceKrw,
   PLANS,
   recommendPlanByWeeklyUploads,
 } from "../plans";
 import { resolvePresetById, SCRIPT_PRESETS } from "../presets";
 import {
   evaluatePrePublishQuality,
+  isValidScript,
+  isValidTitle,
   splitScenesForPreview,
 } from "../qualityGate";
 import {
   createInitialRenderState,
-  runQualityGate,
-  validScript,
   transitionRenderState,
 } from "../renderMachine";
 import { estimateSampleSizePerArm, EXPERIMENT_SPECS } from "../telemetry";
@@ -24,6 +25,8 @@ describe("ShortUs PE Prototype — Data & Business Logic Gates", () => {
     expect([PLANS.creator.monthlyPriceKrw, PLANS.pro.monthlyPriceKrw]).toEqual([
       8900, 19800,
     ]);
+    expect(formatPlanPriceKrw("creator")).toBe("8,900원");
+    expect(formatPlanPriceKrw("studio")).toBe("99,000원");
   });
   it("never recommends 0 shorts/month on billing screen (M-2 personalized recommender)", () => {
     const recZero = recommendPlanByWeeklyUploads(0);
@@ -58,17 +61,24 @@ describe("ShortUs PE Prototype — Data & Business Logic Gates", () => {
   });
 
   it("reports the selected caption position and required title", () => {
-    const beforeFix = runQualityGate(
-      "AI 코딩 에이전트 오류 80% 줄이는 3단계 루프",
+    const beforeFix = evaluatePrePublishQuality({
+      title: "AI 코딩 에이전트 오류 80% 줄이는 3단계 루프",
+      script: "첫 장면\n둘째 장면\n셋째 장면\n넷째 장면",
+      safeZone: false,
+      actualDeducted: 5,
+    });
+    expect(beforeFix.items.find((c) => c.id === "title")?.passed).toBe(true);
+    expect(beforeFix.items.find((c) => c.id === "caption_safe")?.passed).toBe(
       false,
     );
-    expect(beforeFix.filter((c) => c.passed).length).toBe(1);
 
-    const afterFix = runQualityGate(
-      "AI 코딩 에이전트 오류 80% 줄이는 3단계 루프",
-      true,
-    );
-    expect(afterFix.every((c) => c.passed)).toBe(true);
+    const afterFix = evaluatePrePublishQuality({
+      title: "AI 코딩 에이전트 오류 80% 줄이는 3단계 루프",
+      script: "첫 장면\n둘째 장면\n셋째 장면\n넷째 장면",
+      safeZone: true,
+      actualDeducted: 5,
+    });
+    expect(afterFix.allPassed).toBe(true);
   });
 
   it("enforces ITT denominator and valid statistical sample-size/MDE for both A/B experiments", () => {
@@ -131,10 +141,12 @@ it("rejects invalid amounts before any deduction", () => {
   ).toBe("idle");
 });
 it("checks script boundaries by code point and requires a nonempty title", () => {
-  expect(validScript("    ")).toBe(false);
-  expect(validScript("🌊".repeat(20000))).toBe(true);
-  expect(validScript("글".repeat(20001))).toBe(false);
-  expect(runQualityGate(" ", true)[0].passed).toBe(false);
+  expect(isValidScript("    ")).toBe(false);
+  expect(isValidScript("🌊".repeat(20000))).toBe(true);
+  expect(isValidScript("글".repeat(20001))).toBe(false);
+  expect(isValidTitle(" ")).toBe(false);
+  expect(isValidTitle("가".repeat(38))).toBe(true);
+  expect(isValidTitle("가".repeat(39))).toBe(false);
 });
 
 it("recommends based on four weeks of expected volume", () => {

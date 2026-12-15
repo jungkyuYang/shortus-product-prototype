@@ -96,6 +96,21 @@ export function estimateCapacityUnitCostKrw(planId: PlanId): number {
   return Math.round(plan.monthlyPriceKrw / plan.approxShortsPerMonth);
 }
 
+export const PAID_PLAN_IDS = ["creator", "pro", "studio"] as const;
+export type PaidPlanId = (typeof PAID_PLAN_IDS)[number];
+
+export const WEEKLY_UPLOAD_OPTIONS = [1, 2, 3, 4, 5, 7, 10, 12, 16, 20] as const;
+
+export const PLAN_FEATURE_SUMMARY: Record<PaidPlanId, string> = {
+  creator: "워터마크 제거",
+  pro: "4K · 화자 추적",
+  studio: "여러 채널 운영",
+};
+
+export function formatPlanPriceKrw(planId: PlanId): string {
+  return PLANS[planId].monthlyPriceKrw.toLocaleString("ko-KR") + "원";
+}
+
 /**
  * First-month gross subscription revenue delta (Creator count vs Pro count).
  * Demonstrates why higher subscriber count (2 Creator = 17,800) can yield lower revenue than 1 Pro (19,800).

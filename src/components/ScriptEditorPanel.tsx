@@ -4,36 +4,36 @@ import {
   SCRIPT_PRESETS,
   type ScriptPreset,
 } from "../domain/presets";
-import { validScript } from "../domain/renderMachine";
+import { isValidScript, MAX_SCRIPT_CODE_POINTS } from "../domain/qualityGate";
 import { TitleField } from "./TitleField";
 
 interface ScriptEditorPanelProps {
   activePresetId: string;
   title: string;
-  body: string;
+  scriptText: string;
   titleValid: boolean;
   saving: boolean;
   onSelectPreset: (preset: ScriptPreset) => void;
   onTitleChange: (value: string) => void;
   onTitleBlur: () => void;
-  onBodyChange: (value: string) => void;
+  onScriptChange: (value: string) => void;
   onStart: () => void;
 }
 
 export function ScriptEditorPanel({
   activePresetId,
   title,
-  body,
+  scriptText,
   titleValid,
   saving,
   onSelectPreset,
   onTitleChange,
   onTitleBlur,
-  onBodyChange,
+  onScriptChange,
   onStart,
 }: ScriptEditorPanelProps) {
-  const charCount = Array.from(body).length;
-  const scriptValid = validScript(body);
+  const charCount = Array.from(scriptText).length;
+  const scriptValid = isValidScript(scriptText);
 
   return (
     <>
@@ -65,8 +65,8 @@ export function ScriptEditorPanel({
         <textarea
           aria-label="대본"
           rows={5}
-          value={body}
-          onChange={(e) => onBodyChange(e.target.value)}
+          value={scriptText}
+          onChange={(e) => onScriptChange(e.target.value)}
         />
       </label>
       <div className="between">
@@ -76,11 +76,14 @@ export function ScriptEditorPanel({
         >
           선택 소재 복원
         </button>
-        <small>{charCount.toLocaleString()} / 20,000자</small>
+        <small>
+          {charCount.toLocaleString()} /{" "}
+          {MAX_SCRIPT_CODE_POINTS.toLocaleString()}자
+        </small>
       </div>
       {!scriptValid && (
         <em>
-          {charCount > 20000
+          {charCount > MAX_SCRIPT_CODE_POINTS
             ? "20,000자 이내로 줄여 주세요."
             : "공백 외의 대본을 입력해 주세요."}
         </em>

@@ -1,15 +1,21 @@
-import { PLANS, type PlanId } from "./domain/plans";
+/**
+ * Pure UI-layer state contracts (zero runtime imports).
+ */
+export type DialogPanel =
+  | "lab"
+  | "plan"
+  | "confirm"
+  | "paid"
+  | "info"
+  | "new"
+  | null;
 
-export type Panel = "lab" | "plan" | "confirm" | "paid" | "info" | "new" | null;
-export type Variant = "control" | "compare" | "eta";
-export type IssueScenario = "none" | "stall" | "failure";
+export type ExperimentVariant = "control" | "compare" | "eta";
+export type StudioViewMode = "before" | "after" | "sideBySide";
+export type RenderFaultScenario = "none" | "stall" | "failure";
 
-export interface LabDraft {
-  mode: Variant;
-  issue: IssueScenario;
-  verified: boolean;
-}
-
-export function formatPriceKrw(id: PlanId): string {
-  return PLANS[id].monthlyPriceKrw.toLocaleString("ko-KR") + "원";
+export interface LabSettingsDraft {
+  variant: ExperimentVariant;
+  faultScenario: RenderFaultScenario;
+  isCreatorEntitlementVerified: boolean;
 }
