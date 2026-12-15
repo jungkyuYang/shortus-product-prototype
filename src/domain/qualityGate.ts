@@ -32,10 +32,34 @@ export function isValidScript(script: string): boolean {
 }
 
 export function rawScenes(script: string) {
-  return script
-    .split(/[.!?。\n]+/)
+  // Lines from the editor are explicit scene boundaries. Re-parsing them
+  // as sentences would move text to another scene when the user adds "!".
+  const rows = script
+    .split(/\r?\n/)
     .map((s) => s.trim())
     .filter(Boolean);
+  if (rows.length !== 1) return rows;
+  // With unstructured input, keep punctuation on the preceding scene
+  // and preserve decimal points between digits.
+  const chunks: string[] = [];
+  let current = "";
+  const text = rows[0];
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    current += c;
+    if (!/[.!?。！？]/.test(c)) continue;
+    if (
+      c === "." &&
+      /[0-9]/.test(text[i - 1] ?? "") &&
+      /[0-9]/.test(text[i + 1] ?? "")
+    )
+      continue;
+    if (/[.!?。！？]/.test(text[i + 1] ?? "")) continue;
+    if (current.trim()) chunks.push(current.trim());
+    current = "";
+  }
+  if (current.trim()) chunks.push(current.trim());
+  return chunks;
 }
 export function captionIssue(lines: string[]) {
   if (lines.length !== 4 || lines.some((s) => !s.trim()))
@@ -44,8 +68,6 @@ export function captionIssue(lines: string[]) {
       lines.filter((s) => s.trim()).length +
       "개 · 네 장면을 모두 확인하세요"
     );
-  if (lines.some((s) => /[.!?。]/.test(s)))
-    return "장면별로 마침표·물음표·느낌표 없이 입력해 주세요";
   if (lines.some((s) => Array.from(s).length > 23))
     return "장면당 23자 이내로 줄여 주세요";
   return "";
@@ -61,11 +83,7 @@ export function splitScenesForPreview(script: string): string[] {
   });
 }
 
-/**
- * Pure pre-publish Silent Failure detector:
- * verifies title validity, subtitle safe zone, per-scene 23-char clipping,
- * and single-deduction credit integrity before export/publish.
- */
+// Local preview checks only. Actual platform overlays and billing require separate verification.
 export function evaluatePrePublishQuality(params: {
   title: string;
   script: string;

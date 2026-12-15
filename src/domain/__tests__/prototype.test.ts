@@ -82,12 +82,8 @@ describe("ShortUs PE Prototype — Data & Business Logic Gates", () => {
   });
 
   it("enforces ITT denominator and valid statistical sample-size/MDE for both A/B experiments", () => {
-    expect(EXPERIMENT_SPECS.activation.assignmentUnit).toBe(
-      "assigned_user_itt",
-    );
-    expect(EXPERIMENT_SPECS.monetization.assignmentUnit).toBe(
-      "assigned_user_itt",
-    );
+    expect(EXPERIMENT_SPECS.satisfaction.assignmentUnit).toBe("account");
+    expect(EXPERIMENT_SPECS.monetization.assignmentUnit).toBe("account");
     expect(EXPERIMENT_SPECS.monetization.primaryMetric).toContain(
       "assigned_user",
     );
@@ -96,7 +92,7 @@ describe("ShortUs PE Prototype — Data & Business Logic Gates", () => {
     );
 
     // Verify two-proportion z-test sample size sanity (alpha=0.05, power=80%)
-    expect(EXPERIMENT_SPECS.activation.requiredSamplePerArm).toBeGreaterThan(
+    expect(EXPERIMENT_SPECS.satisfaction.requiredSamplePerArm).toBeGreaterThan(
       1000,
     );
     expect(EXPERIMENT_SPECS.monetization.requiredSamplePerArm).toBeGreaterThan(
@@ -156,8 +152,8 @@ it("recommends based on four weeks of expected volume", () => {
     ),
   ).toEqual(["creator", "pro", "pro", "studio", "studio"]);
 });
-it("uses the same two-sided estimates as the report", () => {
-  expect(EXPERIMENT_SPECS.activation.requiredSamplePerArm).toBe(1266);
+it("calculates illustrative two-sided sample sizes for responses and accounts", () => {
+  expect(EXPERIMENT_SPECS.satisfaction.requiredSamplePerArm).toBe(1266);
   expect(EXPERIMENT_SPECS.monetization.requiredSamplePerArm).toBe(13914);
 });
 
@@ -327,7 +323,7 @@ describe("Bonus Feature Gates — 1:1 Presets, Pre-Publish Quality Gate, Unit Co
       EXPERIMENT_SPECS.monetization.guardrailMetrics.join(" "),
     ).not.toContain("< 15%");
     expect(
-      EXPERIMENT_SPECS.activation.guardrailMetrics.join(" "),
+      EXPERIMENT_SPECS.satisfaction.guardrailMetrics.join(" "),
     ).not.toContain("< 1%");
   });
 });
@@ -371,4 +367,46 @@ describe("제작량과 편집 피드백", () => {
     expect(issue([" ", "하나", "둘", "셋"])).toBeTruthy();
     expect(issue(["가".repeat(24), "하나", "둘", "셋"])).toBeTruthy();
   });
+});
+
+describe("장면별 자막 보존", () => {
+  it("소수점이 있는 대본의 네 번째 장면을 잃지 않는다", () => {
+    const lines = [
+      "서울까지 2.5시간입니다.",
+      "열차를 탑니다.",
+      "강이 보입니다.",
+      "도착했습니다.",
+    ];
+    expect(splitScenesForPreview(lines.join("\n"))).toEqual(lines);
+    expect(splitScenesForPreview(lines.join(" "))).toEqual(lines);
+  });
+  it("편집한 자막의 문장부호와 장면 경계를 지킨다", () => {
+    const lines = [
+      "출발! 좋아요.",
+      "서울까지 2.5시간",
+      "비가 오나요?",
+      "드디어 도착했어요!",
+    ];
+    expect(issue(lines)).toBe("");
+    expect(splitScenesForPreview(lines.join("\n"))).toEqual(lines);
+    expect(issue(["가".repeat(23) + "!", "A", "B", "C"])).not.toBe("");
+  });
+  it("한 줄에 붙여 쓴 질문과 느낌표를 보존한다", () => {
+    expect(splitScenesForPreview("출발!갈까요?도착했어요。끝.")).toEqual([
+      "출발!",
+      "갈까요?",
+      "도착했어요。",
+      "끝.",
+    ]);
+  });
+});
+
+it("tests direct editing and separates survey respondents from assigned accounts", () => {
+  const { satisfaction: s, monetization: m } = EXPERIMENT_SPECS;
+  expect(s.orthogonalityRule).toContain("장면별 자막 편집 직행");
+  expect(s.primaryMetric).toContain("응답자 중 4~5점");
+  expect(s.leadingProxyMetric).toContain("24시간");
+  expect(s.guardrailMetrics.join(" ")).toContain("응답률");
+  expect(m.orthogonalityRule).toContain("결제 이력 없는");
+  expect(m.primaryMetric).toContain("첫 구독");
 });

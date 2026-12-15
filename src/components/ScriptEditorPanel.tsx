@@ -37,7 +37,10 @@ export function ScriptEditorPanel({
 
   return (
     <>
-      <p>처음 네 문장을 장면별로 23자까지 표시합니다.</p>
+      <p>
+        한 줄에 한 장면씩, 처음 네 장면을 23자씩 보여 줍니다. 한 줄만 입력하면
+        문장 끝을 기준으로 나눕니다.
+      </p>
       <div className="presets" role="group" aria-label="소재 프리셋">
         {SCRIPT_PRESETS.map((preset) => (
           <button

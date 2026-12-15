@@ -202,9 +202,14 @@ export function useStudioController() {
   }
   function closeEditor(apply: boolean) {
     if (apply) {
-      setScriptText(draft.map((s) => s.trim()).join("\n"));
+      setScriptText(
+        [...draft.map((s) => s.trim()), ...rawScenes(scriptText).slice(4)].join(
+          "\n",
+        ),
+      );
       setIsSafeZoneEnabled(true);
       setExportNotice("");
+      setSatisfactionRating(0);
     }
     setEditing(false);
     setResetTick((t) => t + 1);

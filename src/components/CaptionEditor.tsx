@@ -66,8 +66,8 @@ export function CaptionEditor({
       </p>
       {lines.length > 4 && (
         <em>
-          처음 네 문장만 남깁니다. 뒤의 {lines.length - 4}개 문장은 적용 시
-          제외됩니다.
+          처음 네 장면을 편집합니다. 나머지 {lines.length - 4}개는 대본에만
+          남습니다.
         </em>
       )}
       <button
@@ -78,11 +78,11 @@ export function CaptionEditor({
         {s.isCompleted ? "수정한 자막 적용" : "자막 적용하고 완성하기"}
       </button>
       <button className="secondary" onClick={() => s.closeEditor(false)}>
-        {s.isCompleted ? "수정 취소" : "수정 없이 자동 완성"}
+        {s.isCompleted ? "수정 취소" : "원래 자막으로 완성하기"}
       </button>
       <small>
-        자막은 장면당 한 문장입니다. 자막 수정과 위치 조정은 시연용이며 실제
-        과금과 무관합니다.
+        장면당 23자까지 문장부호를 포함해 입력할 수 있습니다. 자막 수정과 위치
+        조정은 시연용이며 실제 과금과 무관합니다.
       </small>
     </div>
   );

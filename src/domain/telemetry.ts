@@ -9,10 +9,11 @@ export interface TelemetryEvent {
 }
 
 export interface ExperimentSpec {
-  assignmentUnit: "assigned_user_itt";
+  assignmentUnit: "account";
   orthogonalityRule: string;
   primaryMetric: string;
   leadingProxyMetric: string;
+  // Illustrative only. The denominator is respondents for the survey, accounts for paid conversion.
   baselineAssumption: number;
   relativeMde: number;
   requiredSamplePerArm: number;
@@ -53,44 +54,44 @@ export function estimateSampleSizePerArm(
 }
 
 export const EXPERIMENT_SPECS: Record<
-  "activation" | "monetization",
+  "satisfaction" | "monetization",
   ExperimentSpec
 > = {
-  activation: {
-    assignmentUnit: "assigned_user_itt",
+  satisfaction: {
+    assignmentUnit: "account",
     orthogonalityRule:
-      "첫 생성 진입 시 배정. 가림을 공통 해소하고 편집 전환 안내에 편집 가능한 시점만 추가",
+      "첫 생성 시 별도 계정 배정. 스위치 위치·기한·비용은 동일하게 두고 미리보기 진입과 장면별 자막 편집 직행을 비교",
     primaryMetric:
-      "24시간 내 첫 완료 화면 도달률 (render_complete_seen / assigned_user, ITT)",
+      "배정 24시간 뒤 완료·중단 모두에게 제작 과정 만족도를 질문. 응답자 중 4~5점 비율",
     leadingProxyMetric:
-      "완성 전 편집 적용률 (wait_edit_applied / assigned_user)",
+      "배정 계정 중 자막 적용률과 24시간 내 첫 완료 화면 도달률 (ITT)",
     baselineAssumption: 0.55,
     relativeMde: 0.1,
     requiredSamplePerArm: estimateSampleSizePerArm(0.55, 0.1),
     guardrailMetrics: [
       "동일 job_id 크레딧 중복 차감 0건",
-      "실제 2~4주 기준율 대비 생성·편집 오류율 유의 악화 없음",
-      "Safe-Zone 자막 겹침·무음 3.5초+·60초+ 정체 자동 경보",
+      "응답률과 1~5점 분포, 완료·중단별 응답 편향",
+      "생성·편집 오류율과 7일 내 두 번째 제작률",
     ],
     rollbackCondition:
-      "차감 오류 1건이라도 재현 시 즉시 중단. 표본 충족 후 완료율·만족도·응답률을 함께 검토",
+      "중복 차감·핵심 조작 가림 시 즉시 중단. 응답 편향이 크거나 표본이 부족하면 판단 보류",
   },
   monetization: {
-    assignmentUnit: "assigned_user_itt",
+    assignmentUnit: "account",
     orthogonalityRule:
-      "하단 고정 퀘스트 팝업 위치(A→B) 가림 해소 후, 재제작 안내를 동일하게 두고 최소 요금 안내(B→C: Creator 월 8,900원부터)만 무작위 배정",
-    primaryMetric: "14일 내 서버 확인 첫 결제자 / assigned_user (ITT)",
+      "첫 완성 화면에 온 결제 이력 없는 무료 계정에 배정. 가림 해소 후 워터마크 비교·재제작 안내·혜택은 동일하게 두고 최소 요금 표시만 비교(B→C)",
+    primaryMetric: "배정 14일 내 서버 확인 첫 구독자 / assigned_user (ITT)",
     leadingProxyMetric:
       "결제 CTA 클릭률 (billing_cta_click / assigned_user · 병목 진단 전용)",
     baselineAssumption: 0.03,
     relativeMde: 0.2,
     requiredSamplePerArm: estimateSampleSizePerArm(0.03, 0.2),
     guardrailMetrics: [
-      "Pro→Creator 매출 역전(배정 계정당 순매출 ARPU 하락 10% 미만)",
-      "결제 후 14일 환불률 기준 대비 +5%p 이내 유지 (마지막 배정 28일 뒤 확정)",
+      "배정 계정당 순매출과 요금제 구성",
+      "결제 후 14일 환불률 (마지막 배정 28일 뒤 확정)",
     ],
     rollbackCondition:
-      "배정 계정당 순매출 10%+ 하락 또는 14일 환불률 +5%p 급증 시 즉시 롤백",
+      "중복 차감·권한 오류·핵심 조작 가림은 즉시 원복. 과거 변동폭과 허용 손실로 사전 합의한 매출·환불 한도 위반 시 중단",
   },
 };
 

@@ -194,7 +194,7 @@ export function ExportDecisionPanel({
         {!captionValid && <em>아래쪽 자막이 영상 표시와 겹칠 수 있어요.</em>}
       </details>
       <div className="survey">
-        <span>원하는 대로 제작할 수 있었나요? · 1~5점</span>
+        <span>제작 과정에 얼마나 만족하셨나요? · 1~5점</span>
         {rating ? (
           <button className="link" onClick={() => onRate(0)}>
             {rating}점 · 변경
