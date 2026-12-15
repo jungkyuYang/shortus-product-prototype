@@ -263,12 +263,20 @@ export function AppDialogs({
               <strong>{formatPriceKrw(activePlan)}</strong>
             </div>
             <p>
-              월 {PLANS[activePlan].monthlyCredits}크레딧 · 편당 약{" "}
+              월 {PLANS[activePlan].monthlyCredits.toLocaleString("ko-KR")}크레딧
+              · 한도 편당{" "}
+              {estimateCapacityUnitCostKrw(activePlan).toLocaleString("ko-KR")}원
+              (내{" "}
+              {Math.min(
+                PLANS[activePlan].approxShortsPerMonth,
+                recommendation.monthlyShorts,
+              )}
+              편 기준{" "}
               {estimateUnitCostKrw(
                 activePlan,
                 recommendation.monthlyShorts,
               ).toLocaleString("ko-KR")}
-              원 · 매월 갱신 가정
+              원) · 매월 갱신 가정
             </p>
           </div>
           <div className="refund-box">

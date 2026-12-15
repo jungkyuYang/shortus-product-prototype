@@ -302,5 +302,8 @@ describe("Bonus Feature Gates — 1:1 Presets, Pre-Publish Quality Gate, Unit Co
   it("aligns monetization experiment with 12/14 policy separation (B->C price hint after A->B occlusion fix)", () => {
     expect(EXPERIMENT_SPECS.monetization.orthogonalityRule).toContain("B→C");
     expect(EXPERIMENT_SPECS.monetization.orthogonalityRule).not.toContain("워터마크 비교 UI만");
+    expect(EXPERIMENT_SPECS.monetization.primaryMetric).toContain("14일");
+    expect(EXPERIMENT_SPECS.monetization.guardrailMetrics.join(" ")).toContain("28일");
+    expect(EXPERIMENT_SPECS.monetization.guardrailMetrics.join(" ")).not.toContain("21일");
   });
 });

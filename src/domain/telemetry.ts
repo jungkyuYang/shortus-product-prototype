@@ -87,7 +87,7 @@ export const EXPERIMENT_SPECS: Record<
     requiredSamplePerArm: estimateSampleSizePerArm(0.03, 0.2),
     guardrailMetrics: [
       "Pro→Creator 매출 역전(배정 계정당 순매출 ARPU 하락 < 10%)",
-      "결제 후 14일 환불률 < 15% (마지막 배정 21일 뒤 확정)",
+      "결제 후 14일 환불률 < 15% (마지막 배정 28일 뒤 확정)",
     ],
     rollbackCondition:
       "배정 계정당 순매출 10%+ 하락 또는 14일 환불률 +5%p 급증 시 즉시 롤백",
