@@ -10,7 +10,7 @@ header b i{color:#df492d}nav{flex-wrap:wrap}nav a,nav b{font-size:14px;text-deco
 
 /* Unified Signal Blue + Deep Ink Design System (1:1 match with Route 00 src/style.css) */
 ::selection{background:#dbeafe;color:#0f172a}
-body{background:#f3f6fb;color:#151d32;font-variant-numeric:tabular-nums;word-break:keep-all}
+body{background:#f3f6fb;color:#151d32;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
 header.site-header{display:block;height:auto;padding:0;background:#ffffff;border-bottom:1px solid #e6eaf2}
 .site-head{max-width:1072px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:14px}
 .site-logo{display:inline-flex;align-items:center;gap:8px;font:900 24px Arial;letter-spacing:-1px;color:#151d32;text-decoration:none}
