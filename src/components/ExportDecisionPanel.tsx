@@ -105,7 +105,7 @@ export function ExportDecisionPanel({
             <small>
               {!verified
                 ? "이용 조건을 확인하고 있어요"
-                : mode === "compare"
+                : mode !== "control"
                   ? "Creator · 구독 후 같은 대본 재제작 시 추가 차감 0"
                   : "구독 후 이 영상을 다시 만들어야 해요"}
             </small>
@@ -113,7 +113,7 @@ export function ExportDecisionPanel({
           <strong>
             {!verified
               ? "확인 중"
-              : mode === "compare"
+              : mode !== "control"
                 ? "월 " + creatorPrice + "부터"
                 : "요금표 보기"}
           </strong>

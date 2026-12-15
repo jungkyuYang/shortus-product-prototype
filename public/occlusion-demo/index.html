@@ -225,7 +225,7 @@
 
       function pillClass(stateText) {
         if (stateText === '보임') return 'ok';
-        if (stateText === '보상에 가림') return 'bad';
+        if (stateText === '퀘스트 팝업에 가림') return 'bad';
         return 'out';
       }
 
@@ -262,8 +262,8 @@
         query('#layout').setAttribute('aria-pressed', !showHintComparison);
         query('#hint').setAttribute('aria-pressed', showHintComparison);
         query('.note').textContent = showHintComparison
-          ? '두 안에서 보상은 목록 아래에 있습니다. 재제작 안내는 같습니다. 플랜 이름과 월 요금을 미리 보여주면 적합한 플랜을 더 쉽게 찾을 수 있을까요?'
-          : '첫 화면에서 Creator 가격을, 120px 아래에서는 워터마크 제거 조건을 찾아보세요. 보상은 같은 금액으로 유지했습니다.';
+          ? '두 안에서 퀘스트 팝업은 목록 아래에 있습니다. 재제작 안내는 같습니다. 플랜 이름과 월 요금을 미리 보여주면 적합한 플랜을 더 쉽게 찾을 수 있을까요?'
+          : '첫 화면에서 Creator 가격을, 120px 아래에서는 워터마크 제거 조건을 찾아보세요. 퀘스트 보상(5크레딧)은 동일하게 유지했습니다.';
         query('.duo').innerHTML = [0, 1].map((idx) => renderCardMarkup(idx, showHintComparison)).join('');
         cards = queryAll('article');
 

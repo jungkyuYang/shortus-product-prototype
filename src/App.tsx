@@ -75,7 +75,7 @@ export function App() {
   const waiting = !idle && !ready;
   const stage = RENDER_STAGES[state.stageIndex];
   const clips = useMemo(() => scenes(body), [body]);
-  const canCompare = verified && mode === "compare" && ready;
+  const canCompare = verified && mode !== "control" && ready;
   const showClean = canCompare && preview;
   const saving = progress !== null;
   const [titleCheck, captionCheck] = runQualityGate(title, safe);
@@ -336,7 +336,9 @@ export function App() {
             {viewMode === "before"
               ? "현재 화면: Creator 8,900원·무료 재제작 조건·품질 검수가 보이지 않습니다."
               : viewMode === "after"
-                ? "개선 화면: 최소 요금·0차감 재제작 조건·4항목 품질 검수를 통합했습니다."
+                ? mode === "eta"
+                  ? "개선 화면(H7 보류안 단계별 예상 시간 포함): 최소 요금·0차감 재제작 조건·4항목 품질 검수를 통합했습니다."
+                  : "개선 화면: 최소 요금·0차감 재제작 조건·4항목 품질 검수를 통합했습니다."
                 : "이전/이후 화면 차이, 실험 지표(14일 ITT), 매출 역전 가드레일을 한눈에 비교합니다."}
           </span>
         </div>

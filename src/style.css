@@ -1094,8 +1094,8 @@ summary:focus-visible {
 }
 .sim-controls {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 16px;
   margin-bottom: 12px;
 }
 .sim-label {
@@ -1104,20 +1104,22 @@ summary:focus-visible {
   font-weight: 700;
   color: #334155;
   margin-bottom: 6px;
+  white-space: nowrap;
 }
 .sim-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 .sim-pills button {
-  padding: 5px 10px;
+  padding: 5px 9px;
   border-radius: 8px;
   border: 1px solid #cbd5e1;
   background: #ffffff;
   font-size: 12.5px;
   font-weight: 700;
   color: #334155;
+  white-space: nowrap;
 }
 .sim-pills button.active {
   background: #2563eb;

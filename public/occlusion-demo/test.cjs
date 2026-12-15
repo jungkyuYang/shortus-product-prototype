@@ -79,11 +79,11 @@ const tests = [
     assert.equal(next[0].notify, false);
   }],
 
-  ['7. 요금표 가시성 분류기가 화면 밖·보상 가림·보임을 정확히 구분한다', () => {
+  ['7. 요금표 가시성 분류기가 화면 밖·퀘스트 팝업 가림·보임을 정확히 구분한다', () => {
     const viewport = { top: 0, bottom: 364 };
     const reward = { top: 254, bottom: 348 };
     assert.equal(classifyVisibility({ top: 400, bottom: 420 }, viewport, reward), '화면 밖');
-    assert.equal(classifyVisibility({ top: 270, bottom: 295 }, viewport, reward), '보상에 가림');
+    assert.equal(classifyVisibility({ top: 270, bottom: 295 }, viewport, reward), '퀘스트 팝업에 가림');
     assert.equal(classifyVisibility({ top: 120, bottom: 145 }, viewport, reward), '보임');
   }],
 

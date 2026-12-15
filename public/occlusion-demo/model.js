@@ -87,7 +87,7 @@
       return '화면 밖';
     }
     if (blockerRect && targetRect.top < blockerRect.bottom && targetRect.bottom > blockerRect.top) {
-      return '보상에 가림';
+      return '퀘스트 팝업에 가림';
     }
     return '보임';
   }
