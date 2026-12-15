@@ -305,5 +305,7 @@ describe("Bonus Feature Gates — 1:1 Presets, Pre-Publish Quality Gate, Unit Co
     expect(EXPERIMENT_SPECS.monetization.primaryMetric).toContain("14일");
     expect(EXPERIMENT_SPECS.monetization.guardrailMetrics.join(" ")).toContain("28일");
     expect(EXPERIMENT_SPECS.monetization.guardrailMetrics.join(" ")).not.toContain("21일");
+    expect(EXPERIMENT_SPECS.monetization.guardrailMetrics.join(" ")).not.toContain("< 15%");
+    expect(EXPERIMENT_SPECS.activation.guardrailMetrics.join(" ")).not.toContain("< 1%");
   });
 });

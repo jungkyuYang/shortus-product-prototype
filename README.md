@@ -6,16 +6,16 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6?logo=typescript&logoColor=white)](tsconfig.json)
 [![Audit](https://img.shields.io/badge/npm%20audit-0%20vulnerabilities-16a34a)](#5-로컬-실행-및-검증)
 
-쇼트폼 영상 제작 스튜디오의 전환·대기 UX 개선 가설을 검증하기 위해 구현한 인터랙티브 프로토타입입니다.
+쇼더스(ShortUs) 실제 서비스(`shortus.viewus.co.kr`)의 **E2E 서비스 플로우 · AI 파이프라인 109초 지연 분해(후반 2단계 73.7% 편중) · 백엔드 권한/단위경제성 · 반응형 UI/UX** 개선 가설을 검증하기 위해 구현한 풀스택 Product Engineer 프로토타입입니다.
 *(열람 링크 전용 임시 공개 · 검색엔진 비노출 `noindex` · 검토 종료 후 비공개 전환 예정)*
 
 > **1클릭 라이브 체험 (설치·로그인 불필요)**
 > | 시연 화면 | 검증 가설 | 바로가기 |
 > |---|---|---|
-> | **00 · 스튜디오 · 요금 · 정체 복구** | H1·H2·H5·H6 통합 시연 (22초 실제 WebM 저장 포함) | [라이브 열기 ↗](https://jungkyuyang.github.io/shortus-product-prototype/) |
-> | **01 · 390px 모바일 요금표 가림 검증** | H1 (보상 하단 배치 A→B · 최소 요금 안내 B→C 분리) | [라이브 열기 ↗](https://jungkyuyang.github.io/shortus-product-prototype/occlusion-demo/index.html) |
-> | **02 · 1524px 대기 스위치 가림 검증** | H5 (Pro 배너 하단 배치 · 9점 실시간 검사 · 기한 만료 분기) | [라이브 열기 ↗](https://jungkyuyang.github.io/shortus-product-prototype/occlusion-demo/wait.html) |
-> | **03 · 직접 체험 실측 데이터** | 12/14 실측 표 · 원본 CSV 3종 (`billing` · `switches` · `timeline`) | [라이브 열기 ↗](https://jungkyuyang.github.io/shortus-product-prototype/occlusion-demo/evidence.html) |
+> | **00 · 스튜디오 · 요금 · 정체 복구** | H1·H2·H5·H6 통합 시연 · A vs B 나란히 비교 · ARPU 시뮬레이터 (22초 실제 WebM 저장 포함) | [라이브 열기 ↗](https://jungkyuyang.github.io/shortus-product-prototype/) |
+> | **01 · 390px 모바일 요금표 가림 검증** | H1 (하단 고정 퀘스트 팝업 하단 배치 A→B · 최소 요금 안내 B→C 분리) | [라이브 열기 ↗](https://jungkyuyang.github.io/shortus-product-prototype/occlusion-demo/index.html) |
+> | **02 · 1524px 대기 스위치 가림 검증** | H5 (우측 플로팅 Pro 팝업 하단 배치 · 9점 실시간 검사 · 확인 모달 기한 만료 분기) | [라이브 열기 ↗](https://jungkyuyang.github.io/shortus-product-prototype/occlusion-demo/wait.html) |
+> | **03 · 직접 체험 실측 데이터** | 12/14 실측 표 · 원본 CSV 3종 (`billing` · `switches` · `timeline` 113회) | [라이브 열기 ↗](https://jungkyuyang.github.io/shortus-product-prototype/occlusion-demo/evidence.html) |
 
 ---
 
@@ -63,14 +63,14 @@
 
 ---
 
-## 3. 문제 정의와 구현 범위 (4시간 스코프 컷)
+## 3. Product Engineer 4대 분석 축 & 구현 범위 (4시간 스코프 컷)
 
-무료 혜택을 줄여 반발을 사지 않고, **기존 무료 사용자 반발 리스크가 0이면서 1~2화면 수정으로 즉시 검증 가능한 핵심 병목**만 우선 구현했습니다.
+단순 UI 수정에 그치지 않고 **서비스 플로우·백엔드 권한 정합·AI 파이프라인 109초 지연 분해(디자인 39.6초 + 영상 조합 40.7초 = 후반 73.7%)·운영 안정성(조용한 실패 5항목)**까지 통합 진단한 뒤, 4시간 안에 직접 검증할 수 있는 최소 단위부터 배포했습니다.
 
-| 주제 | 가설 | 구현 완료 (라이브에서 직접 확인 가능) | 의도적 제외 (스코프 컷) |
+| 주제 | 가설 & 풀스택 설계 | 구현 완료 (라이브에서 직접 확인 가능) | 중기 아키텍처 제안 / 의도적 스코프 컷 |
 |---|---|---|---|
-| **지정 주제**<br>유료 전환율 | **H1** 보상 하단 이동 + 최소 요금·재제작 안내<br>**H2** 4주 제작량 계산기 + 단가 분리 모달 | • 기존 워터마크 비교 토글 보존 + B/C 가격 안내 전환(`시연 설정`)<br>• 390px 보상 A/B 배치 및 B/C 가격 문구 분리 비교기<br>• 4주 추천 계산기 + 한도/체감 단가 분리 + Pro→Creator 매출 역전(ARPU) 산식 | • 실제 PG 결제 연동<br>• 서버 권한 테이블 조회<br>• 실제 A/B 트래픽 배정 서버 |
-| **자유 주제**<br>제품 만족도 | **H5** 배너 하단 배치 + 기한·정체 0-크레딧 가드<br>**H6** 4항목 품질 게이트 + 게스트 1:1 프리셋 | • 1524px 배너 A/B 비교 + 9점 실시간 포인터 가림 검사<br>• 확인창 기한 만료·취소/Esc 안전 상태 모듈(`model.js`)<br>• 68% 정체/실패 시뮬레이션, 0-크레딧 유지, 원클릭 재시도<br>• 4항목 품질 게이트, 게스트 1:1 프리셋, 540×960 22초 실제 WebM 저장 | • 실제 LLM 대본·TTS·서버 렌더<br>• 유튜브 OAuth 발행<br>• 서버 무음·정지화면 파이프라인 탐지 |
+| **지정 주제**<br>유료 전환율 | **H1** 하단 고정 퀘스트 팝업 하단 이동 + 최소 요금·0차감 안내<br>**H2** 4주 제작량 계산기 + 한도/체감 단가 분리 모달 | • 기존 워터마크 비교 토글 보존 + B/C 가격 안내 전환(`시연 설정`)<br>• 390px 퀘스트 팝업 A/B 배치 및 B/C 가격 문구 분리 비교기<br>• 4주 추천 계산기 + 한도/체감 단가 분리 + Pro→Creator 매출 역전(ARPU) 시뮬레이터 | • **단일 `GET /entitlement-policy` API**로 프론트 문구·권한 드리프트 제거<br>• 온보딩 7문항 → 요금 계산기 프로필 연동<br>• 실제 PG 결제 · A/B 트래픽 배정 서버 |
+| **자유 주제**<br>제품 만족도 | **H5** 우측 플로팅 Pro 팝업 하단 배치 + 기한·정체 0-크레딧 가드<br>**H6** 4항목 품질 게이트 + 게스트 1:1 프리셋 | • 1524px Pro 팝업 A/B 비교 + 9점 실시간 포인터 가림 검사(`0/9 → 9/9`)<br>• 편집 전환 확인 모달 기한 만료·취소/Esc 안전 상태 모듈(`model.js`)<br>• 68% 정체/실패 시 `job_id` 0-크레딧 유지, 원클릭 재시도<br>• 4항목 품질 게이트(Safe-Zone 포함), 게스트 1:1 프리셋, 22초 WebM 저장 | • **장면별 TTS∥스톡 병렬 팬아웃**으로 후반 73.7% 실지연 단축<br>• **워터마크 재제작 에셋 캐시**로 LLM·TTS 중복 원가 절감<br>• **Queue vs Stage p50/p90** 분리 계측 및 조용한 실패 5항목(`Safe-Zone`·무음·정지·중복 차감·오버레이) 자동 경보 |
 
 ---
 
