@@ -120,9 +120,9 @@ export function AppDialogs({
                 onUpdateDraft({ ...draft, mode: e.target.value as Variant })
               }
             >
-              <option value="control">기준안 · 재제작 조건만 안내</option>
-              <option value="compare">전환 실험(B→C) · Creator 최소 요금·조건 분리 안내</option>
-              <option value="eta">대기 실험 · 단계별 남은 시간 추가</option>
+              <option value="control">A · 현재 쇼더스 (Before · 가격/품질게이트 미노출)</option>
+              <option value="compare">B · 개선안 (After · Creator 최소 요금·0차감·품질게이트)</option>
+              <option value="eta">참고 · 단계별 예상 시간 표시 (H7 보류안)</option>
             </select>
           </label>
           <label>

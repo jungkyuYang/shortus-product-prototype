@@ -33,6 +33,7 @@ interface ExportDecisionPanelProps {
   onTitleBlur: () => void;
   onToggleSafe: () => void;
   onRate: (value: number) => void;
+  onSwitchToCompare?: () => void;
 }
 
 export function ExportDecisionPanel({
@@ -58,6 +59,7 @@ export function ExportDecisionPanel({
   onTitleBlur,
   onToggleSafe,
   onRate,
+  onSwitchToCompare,
 }: ExportDecisionPanelProps) {
   const creatorPrice = formatPriceKrw("creator");
   const quality = evaluatePrePublishQuality({
@@ -151,48 +153,74 @@ export function ExportDecisionPanel({
       <div aria-live="polite">
         {notice && <p className="note">{notice}</p>}
       </div>
-      <details open={!titleValid ? true : undefined}>
-        <summary>
-          <Subtitles />
-          제목·자막 및 품질 검수
-          <span className={"qbadge" + (quality.allPassed ? "" : " warn")}>
-            {quality.passedCount}/{quality.totalCount}{" "}
-            {quality.allPassed ? "통과" : "확인"}
-          </span>
-          <ChevronDown />
-        </summary>
-        <div className="qgate" aria-label="게시 전 품질 게이트">
-          {quality.items.map((item) => (
-            <div
-              key={item.id}
-              className={"qitem" + (item.passed ? "" : " fail")}
+      {mode === "control" ? (
+        <div className="before-callout">
+          <div>
+            <b>A · 현재 쇼더스 기준 (Before)</b>
+            <small>
+              최소 요금(Creator 8,900원), 같은 대본 무료 재제작 조건, 게시 전
+              품질 검수가 보이지 않아 결제·게시를 망설이게 됩니다.
+            </small>
+          </div>
+          {onSwitchToCompare && (
+            <button
+              type="button"
+              className="link"
+              onClick={onSwitchToCompare}
             >
-              <b>
-                {item.passed ? (
-                  <Check size={13} />
-                ) : (
-                  <TriangleAlert size={13} />
-                )}
-                {item.label}
-              </b>
-              <span>{item.detail}</span>
-            </div>
-          ))}
+              A vs B 비교 <ArrowRight size={14} />
+            </button>
+          )}
         </div>
-        <TitleField
-          title={title}
-          disabled={saving}
-          isValid={titleValid}
-          onChange={onTitleChange}
-          onBlur={onTitleBlur}
-        />
-        <button disabled={saving} className="link" onClick={onToggleSafe}>
-          {safe ? "자막 위치를 하단으로 이동" : "자막을 안전 영역으로 올리기"}
-        </button>
-        {!captionValid && (
-          <em>아래쪽 자막이 영상 표시와 겹칠 수 있어요.</em>
-        )}
-      </details>
+      ) : (
+        <details open={!titleValid ? true : undefined}>
+          <summary>
+            <Subtitles />
+            제목·자막 및 품질 검수
+            <span className={"qbadge" + (quality.allPassed ? "" : " warn")}>
+              {quality.passedCount}/{quality.totalCount}{" "}
+              {quality.allPassed ? "통과" : "확인"}
+            </span>
+            <ChevronDown />
+          </summary>
+          <div className="qgate" aria-label="게시 전 품질 게이트">
+            {quality.items.map((item) => (
+              <div
+                key={item.id}
+                className={"qitem" + (item.passed ? "" : " fail")}
+              >
+                <b>
+                  {item.passed ? (
+                    <Check size={13} />
+                  ) : (
+                    <TriangleAlert size={13} />
+                  )}
+                  {item.label}
+                </b>
+                <span>{item.detail}</span>
+              </div>
+            ))}
+          </div>
+          <TitleField
+            title={title}
+            disabled={saving}
+            isValid={titleValid}
+            onChange={onTitleChange}
+            onBlur={onTitleBlur}
+          />
+          <button
+            type="button"
+            disabled={saving}
+            className="link"
+            onClick={onToggleSafe}
+          >
+            {safe ? "자막 위치를 하단으로 이동" : "자막을 안전 영역으로 올리기"}
+          </button>
+          {!captionValid && (
+            <em>아래쪽 자막이 영상 표시와 겹칠 수 있어요.</em>
+          )}
+        </details>
+      )}
       <div className="survey">
         <span>제작 과정이 어땠나요? · 5점 만점</span>
         {rating ? (

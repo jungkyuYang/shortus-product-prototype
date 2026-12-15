@@ -134,6 +134,16 @@
     </div>
     <div class="duo"></div>
     <p class="note"></p>
+    <div class="compare-summary" aria-label="이전 이후 체감 결과 비교">
+      <div class="col-a">
+        <b>A · 현재 (Before — 하단 고정 보상)</b>
+        <p>진입 즉시 Creator 가격이 가려지고, 120px 내려도 워터마크 제거 조건이 다시 가려져 240px 내려야 비로소 확인됩니다.</p>
+      </div>
+      <div class="col-b">
+        <b>B/C · 개선안 (After — 목록 아래 배치 + 최소 요금 안내)</b>
+        <p>진입 즉시 Creator 8,900원/월이 보이고 +120px에서 제거 조건까지 함께 노출됩니다. (연결 지표: 14일 ITT 첫 구독률 · ARPU 가드레일)</p>
+      </div>
+    </div>
     <footer>저장 버튼의 재제작 안내는 두 안에 공통으로 넣은 제안입니다. 요금표는 390 × 844 화면 하단을 단순화했습니다. 두 화면의 위치를 함께 바꾸거나 각각 스크롤할 수 있습니다. 결제나 보상 수령은 실행되지 않습니다.</footer>
   </main>
   <dialog aria-labelledby="title">
@@ -203,13 +213,23 @@
         );
       }
 
+      function pillClass(stateText) {
+        if (stateText === '보임') return 'ok';
+        if (stateText === '보상에 가림') return 'bad';
+        return 'out';
+      }
+
       function updateStatus(cardEl) {
         const rectOf = (sel) => cardEl.querySelector(sel).getBoundingClientRect();
         const viewRect = rectOf('.view');
         const rewardRect = rectOf('.reward');
         const priceState = classifyVisibility(rectOf('.creator strong'), viewRect, rewardRect);
         const featureState = classifyVisibility(rectOf('.creator em'), viewRect, rewardRect);
-        cardEl.querySelector('.status').textContent = 'Creator 가격 ' + priceState + '　/　제거 조건 ' + featureState;
+        const statusEl = cardEl.querySelector('.status');
+        statusEl.className = 'status verdict-row';
+        statusEl.innerHTML =
+          '<span class="vpill ' + pillClass(priceState) + '">Creator 가격: ' + priceState + '</span>' +
+          '<span class="vpill ' + pillClass(featureState) + '">워터마크 제거 조건: ' + featureState + '</span>';
       }
 
       function syncStepButtons() {

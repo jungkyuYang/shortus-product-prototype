@@ -26,3 +26,18 @@ article{border-color:#e2e8f0;box-shadow:0 2px 10px rgba(15,23,42,.04)}
 .offer.floating{background:#b91c1c;color:#ffffff}
 .meter{color:#1d4ed8}
 .meter progress{accent-color:#2563eb}
+.verdict-row{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 2px}
+.vpill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:750}
+.vpill.bad{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.vpill.ok{background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4}
+.vpill.out{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
+.compare-summary{margin-top:16px;background:#ffffff;border:1px solid #dce2ed;border-radius:14px;padding:14px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.compare-summary b{display:block;font-size:13px;margin-bottom:4px}
+.compare-summary .col-a b{color:#b91c1c}
+.compare-summary .col-b b{color:#1d4ed8}
+.compare-summary p{margin:0;font-size:13px;color:#334155;line-height:1.5}
+@media(max-width:720px){.compare-summary{grid-template-columns:1fr}}
+.card-verdict{margin-top:12px;padding:8px 11px;border-radius:9px;font-size:12.5px;font-weight:700}
+.card-verdict.bad{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.card-verdict.warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+.card-verdict.ok{background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4}

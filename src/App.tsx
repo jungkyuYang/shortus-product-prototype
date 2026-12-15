@@ -32,6 +32,9 @@ import { ScriptEditorPanel } from "./components/ScriptEditorPanel";
 import { RenderProgressPanel } from "./components/RenderProgressPanel";
 import { ExportDecisionPanel } from "./components/ExportDecisionPanel";
 import { AppDialogs } from "./components/AppDialogs";
+import { ExperimentComparePanel } from "./components/ExperimentComparePanel";
+
+type ViewMode = "before" | "after" | "sideBySide";
 
 function createCompletedExample() {
   return transitionRenderState(
@@ -51,6 +54,7 @@ export function App() {
   const [body, setBody] = useState(SCRIPT_PRESETS[0].script);
   const [safe, setSafe] = useState(true);
   const [mode, setMode] = useState<Variant>("compare");
+  const [viewMode, setViewMode] = useState<ViewMode>("after");
   const [verified, setVerified] = useState(true);
   const [issue, setIssue] = useState<IssueScenario>("none");
   const [draft, setDraft] = useState<LabDraft>({ mode, issue, verified });
@@ -123,10 +127,25 @@ export function App() {
 
   function applySettings() {
     setMode(draft.mode);
+    setViewMode(draft.mode === "control" ? "before" : "after");
     setIssue(draft.issue);
     setVerified(draft.verified);
     setPreview(false);
     setPanel(null);
+  }
+
+  function switchView(next: ViewMode) {
+    setViewMode(next);
+    if (next === "before") {
+      setMode("control");
+      setPreview(false);
+      log("ab_switch", "A_before");
+    } else if (next === "after") {
+      setMode("compare");
+      log("ab_switch", "B_after");
+    } else {
+      log("ab_switch", "side_by_side");
+    }
   }
 
   function resetDemo() {
@@ -245,11 +264,69 @@ export function App() {
             <Film />내 작업 <i>/</i> <b>{title || "제목 없음"}</b>
           </div>
           {!idle && (
-            <button disabled={saving} onClick={() => openPanel("new")}>
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => openPanel("new")}
+            >
               <Plus />새 영상
             </button>
           )}
         </div>
+
+        <div className="ab-bar" role="tablist" aria-label="A/B 비교 모드">
+          <div className="ab-tabs">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === "before"}
+              className={viewMode === "before" ? "active before" : ""}
+              disabled={saving || waiting}
+              onClick={() => switchView("before")}
+            >
+              <span className="dot" />A · 현재 쇼더스 (Before)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === "after"}
+              className={viewMode === "after" ? "active after" : ""}
+              disabled={saving || waiting}
+              onClick={() => switchView("after")}
+            >
+              <span className="dot" />B · 개선안 (After)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === "sideBySide"}
+              className={viewMode === "sideBySide" ? "active split" : ""}
+              disabled={saving || waiting}
+              onClick={() => switchView("sideBySide")}
+            >
+              A vs B 나란히 비교 · 가드레일
+            </button>
+          </div>
+          <span className="ab-hint">
+            {viewMode === "before"
+              ? "현재 화면: Creator 8,900원·무료 재제작 조건·품질 검수가 보이지 않습니다."
+              : viewMode === "after"
+                ? "개선 화면: 최소 요금·0차감 재제작 조건·4항목 품질 검수를 통합했습니다."
+                : "이전/이후 화면 차이, 실험 지표(14일 ITT), 매출 역전 가드레일을 한눈에 비교합니다."}
+          </span>
+        </div>
+
+        {viewMode === "sideBySide" ? (
+          <ExperimentComparePanel
+            onOpenPlans={() => {
+              setActivePlan("creator");
+              openPanel("plan");
+              log("plans_open", "from_ab_compare");
+            }}
+            onTryControlMode={() => switchView("before")}
+            onTryCompareMode={() => switchView("after")}
+          />
+        ) : (
         <section className="studio">
           <VideoStage
             badgeLabel={badgeLabel}
@@ -357,10 +434,12 @@ export function App() {
                   setRating(n);
                   if (n > 0) log("rating", String(n));
                 }}
+                onSwitchToCompare={() => switchView("sideBySide")}
               />
             )}
           </div>
         </section>
+        )}
         <footer>
           <span>프로토타입 시연 · 540 × 960 · 무음 WebM</span>
           <button onClick={() => openPanel("info")}>

@@ -81,10 +81,18 @@
       : mode === 'early'
         ? '자동 완성 진행 중'
         : '진행 단계 예시입니다.';
+    const verdictMarkup =
+      mode === 'early'
+        ? cardIndex === 0
+          ? cardState.fold
+            ? '<div class="card-verdict warn">배너를 접어 임시로 노출됨 · 다시 펼치면 편집 스위치가 가려집니다.</div>'
+            : '<div class="card-verdict bad">A · 현재: Pro 배너가 편집 스위치를 가려 바로 누를 수 없습니다.</div>'
+          : '<div class="card-verdict ok">B · 개선안: 배너가 아래에 있어 68초 기한 내 즉시 조작할 수 있습니다.</div>'
+        : '';
 
     return (
       '<article id="w' + cardIndex + '">' +
-        '<h2><b>' + (cardIndex ? 'B' : 'A') + '</b>' + (cardIndex ? '선택지 아래에 배치' : '고정 배너 재현') + '</h2>' +
+        '<h2><b>' + (cardIndex ? 'B' : 'A') + '</b>' + (cardIndex ? '선택지 아래에 배치 (개선안)' : '고정 배너 재현 (현재)') + '</h2>' +
         '<div class="body">' +
           '<div class="step">' +
             '<small>자동 완성　/　진행 상황</small>' +
@@ -97,6 +105,7 @@
             renderPromo(cardIndex, cardState) +
           '</div>' +
           '<small role="status">' + statusText + '</small>' +
+          verdictMarkup +
         '</div>' +
       '</article>'
     );
