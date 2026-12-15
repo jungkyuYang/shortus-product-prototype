@@ -59,7 +59,7 @@ export const EXPERIMENT_SPECS: Record<
   activation: {
     assignmentUnit: "assigned_user_itt",
     orthogonalityRule:
-      "첫 생성 진입 시 배정. 시작 단축과 대기 안내는 서로 다른 실험으로 진행",
+      "첫 생성 진입 시 배정. 편집 스위치는 양쪽 모두 노출하고 재시도 전 비용 안내만 변경",
     primaryMetric:
       "24시간 내 첫 완료 화면 도달률 (render_complete_seen / assigned_user, ITT)",
     leadingProxyMetric:

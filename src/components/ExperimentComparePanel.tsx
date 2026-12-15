@@ -19,27 +19,27 @@ interface ExperimentComparePanelProps {
 const DIFF_ROWS = [
   {
     axis: "첫 결제 가격 인지",
-    before: "완성 화면에서 Pro(19,800원) 중심 노출 · Creator 8,900원 숨김",
-    after: "저장 선택지에 Creator 월 8,900원부터 명시 (OpusClip $15 대비 절반 이하)",
-    effect: "첫 결제 심리 장벽 2.2배 → 1.0배 완화",
+    before: "완성 화면은 Pro(19,800원) 중심 · Creator 가격은 요금표에서 확인",
+    after: "저장 선택지에 Creator 월 8,900원부터 명시",
+    effect: "최소 요금을 정확히 찾는가?",
   },
   {
     axis: "기존 영상 재제작 조건",
     before: "“구독 후 다시 만들어야 해요”만 표시 → 추가 크레딧 차감 오해",
     after: "공식 도움말 기준 “같은 대본 재제작 시 추가 차감 0” 명시",
-    effect: "결제 직전 중복 차감 우려 해소",
+    effect: "추가 차감 조건을 이해하는가?",
   },
   {
     axis: "게시 전 품질·정체 신뢰",
     before: "자막 안전영역(유튜브 좋아요 겹침) 미검수 · 68% 정체 시 차감 불안",
     after: "4항목 품질 게이트(4/4) + 정체 시 0-크레딧 멱등 유지·원클릭 재시도",
-    effect: "대기 이탈·완성 후 수정 재작업 감소",
+    effect: "원하는 결과물을 만들었는가?",
   },
   {
     axis: "109초 지연 · 권한 정합",
-    before: "후반 2단계(디자인·조합 73.7%) 직렬 지연 · 완성 화면 Pro 편향 표기",
-    after: "단기 9/9 스위치 도달 + 중기 병렬 팬아웃·에셋 캐시·단일 정책 API 설계",
-    effect: "체감·실지연 동시 단축 및 재제작 원가 절감",
+    before: "한 편의 109초 중 디자인·조합 단계가 80.3초",
+    after: "편집 스위치 가림 해소 · 병렬 처리와 권한 통합은 설계 단계",
+    effect: "기한 내 편집에 성공하는가?",
   },
 ];
 
@@ -90,8 +90,8 @@ export function ExperimentComparePanel({
             </div>
           </div>
           <ul className="ab-points">
-            <li>소량 크리에이터가 Pro(19,800원)를 최소 요금으로 오해</li>
-            <li>재제작 시 크레딧을 또 쓸까 봐 결제를 망설임</li>
+            <li>Pro(19,800원)를 최소 요금으로 오해할 수 있음</li>
+            <li>재제작 시 추가 차감 여부를 알기 어려움</li>
             <li>390px 모바일 요금표 진입 시 하단 고정 퀘스트 팝업이 가격 가림</li>
           </ul>
         </article>
@@ -129,9 +129,9 @@ export function ExperimentComparePanel({
             </div>
           </div>
           <ul className="ab-points">
-            <li>기존 무료 혜택·워터마크 비교 토글 100% 보존 (반발 리스크 0)</li>
-            <li>요금 모달에서 한도 단가(458원) vs 체감 단가 분리 표기</li>
-            <li>68% 정체 시 잔액 50크레딧 보호 + 원클릭 재시도 제공</li>
+            <li>무료 저장과 워터마크 비교 기능 유지</li>
+            <li>한도 기준 단가와 실제 제작 편수 기준 단가를 구분</li>
+            <li>68% 정체 시나리오에서 재시도 전 잔액과 비용 안내</li>
           </ul>
         </article>
       </div>
@@ -139,7 +139,7 @@ export function ExperimentComparePanel({
       <div className="ab-diff-card">
         <div className="ab-section-title">
           <FlaskConical size={16} />
-          <h3>화면 변화 → 사용자 체감 차이 요약</h3>
+          <h3>화면별 변경점과 검증할 질문</h3>
         </div>
         <div className="ab-table-wrap">
           <table className="ab-table">
@@ -148,7 +148,7 @@ export function ExperimentComparePanel({
                 <th>비교 항목</th>
                 <th>A · 현재 (Before)</th>
                 <th>B · 개선안 (After)</th>
-                <th>기대 사용자 체감</th>
+                <th>검증할 질문</th>
               </tr>
             </thead>
             <tbody>
@@ -173,35 +173,35 @@ export function ExperimentComparePanel({
         <div className="ab-panel">
           <div className="ab-section-title">
             <TrendingUp size={16} />
-            <h3>실험 설계 &amp; 검증 지표 (실측 전 · 미측정)</h3>
+            <h3>효과 검증 계획 · 수치는 표본 계산 예시</h3>
           </div>
           <div className="metric-list">
             <div className="metric-item">
-              <span className="metric-tag">실험 A · 전환 (14일 ITT)</span>
+              <span className="metric-tag">유료 전환 · 14일 내 첫 구독률</span>
               <b>
-                기준 가정 3.0% → 목표 3.6% (+20% 상대) · 군당{" "}
+                3.0% → 3.6% 가정 시 각 그룹에 약{" "}
                 {EXPERIMENT_SPECS.monetization.requiredSamplePerArm.toLocaleString(
                   "ko-KR",
                 )}
                 명
               </b>
               <small>
-                하단 고정 퀘스트 팝업 배치(A→B) 후 최소 요금 문구(B→C) 분리 검증
+                가림을 해소한 뒤 최저 요금 안내만 비교(B→C)
                 · 14일 환불 반영 순매출은 마지막 배정 28일 뒤 확정
               </small>
             </div>
             <div className="metric-item">
-              <span className="metric-tag">실험 B · 만족도 (24시간 ITT)</span>
+              <span className="metric-tag">만족도 · 24시간 내 첫 완료 화면 도달률</span>
               <b>
-                기준 가정 55.0% → 목표 60.5% (+10% 상대) · 군당{" "}
+                55.0% → 60.5% 가정 시 각 그룹에 약{" "}
                 {EXPERIMENT_SPECS.activation.requiredSamplePerArm.toLocaleString(
                   "ko-KR",
                 )}
                 명
               </b>
               <small>
-                우측 플로팅 Pro 팝업 하단 배치(0/9→9/9) + 정체 0-크레딧 복구 ·
-                24시간 완료 도달률과 5점 만족도 분포·응답률 동시 측정
+                편집 스위치를 양쪽 모두 노출하고 재시도 전 비용 안내만 비교 ·
+                완료·중단 사용자의 5점 만족도 분포와 응답률 확인
               </small>
             </div>
           </div>
