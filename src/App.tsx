@@ -148,6 +148,18 @@ export function App() {
     }
   }
 
+  function triggerStallDemo() {
+    setViewMode("after");
+    setMode("compare");
+    setPreview(false);
+    setNotice("");
+    setPanel(null);
+    dispatch({ type: "RESET" });
+    dispatch({ type: "START" });
+    dispatch({ type: "SIMULATE_STALL" });
+    log("render_stall", "1click_demo_0_credit");
+  }
+
   function resetDemo() {
     dispatch({ type: "RESET" });
     setPreview(false);
@@ -263,15 +275,28 @@ export function App() {
           <div>
             <Film />내 작업 <i>/</i> <b>{title || "제목 없음"}</b>
           </div>
-          {!idle && (
-            <button
-              type="button"
-              disabled={saving}
-              onClick={() => openPanel("new")}
-            >
-              <Plus />새 영상
-            </button>
-          )}
+          <div className="project-actions">
+            {ready && (
+              <button
+                type="button"
+                className="stall-trigger"
+                disabled={saving}
+                onClick={triggerStallDemo}
+              >
+                <TriangleAlert size={15} />
+                68% 정체·0차감 시연
+              </button>
+            )}
+            {!idle && (
+              <button
+                type="button"
+                disabled={saving}
+                onClick={() => openPanel("new")}
+              >
+                <Plus />새 영상
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="ab-bar" role="tablist" aria-label="A/B 비교 모드">

@@ -8,7 +8,6 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    main { max-width: 910px; }
     section { display: block; }
     h2 { padding: 12px 0; border: none; font-size: 19px; }
     .track { display: flex; overflow: hidden; height: 32px; border-radius: 7px; }
@@ -33,17 +32,27 @@
   </style>
 </head>
 <body>
-  <header>
-    <div><b><i>▶</i> ShortUs</b><span>제품 개선 시연</span></div>
-    <small>양정규　 /　 Product Engineer</small>
+  <header class="site-header">
+    <div class="site-head">
+      <a class="site-logo" href="../">
+        <span class="site-mark"><svg viewBox="0 0 24 24" width="17" height="17" fill="white" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+        ShortUs
+      </a>
+      <span class="site-beta">프로토타입</span>
+      <span class="site-owner">양정규 · Product Engineer</span>
+    </div>
+    <nav class="subnav" aria-label="프로토타입 시연 메뉴">
+      <div class="subnav-inner">
+        <a href="../">00 · 스튜디오 · 요금 · 정체 복구</a>
+        <a href="index.html">01 · 390px 요금표 가림 검증</a>
+        <a href="wait.html">02 · 1524px 대기 스위치 검증</a>
+        <a class="active" aria-current="page" href="evidence.html">03 · 실측 데이터</a>
+        <a class="repo-link" href="https://github.com/jungkyuYang/shortus-product-prototype" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </nav>
   </header>
   <main>
-    <nav><a href="../">00 · 스튜디오 시연</a>
-      <a href="index.html">01 · 첫 결제</a>
-      <a href="wait.html">02 · 생성 중 선택</a>
-      <b>03 · 실측 기록</b>
-    </nav>
-    <h1>두 화면에서 직접 확인한 것</h1>
+    <h1>실제 쇼더스(shortus.viewus.co.kr)에서 직접 실측한 원본 데이터</h1>
     <div class="paper">
       <h2>요금표에서 가격과 제거 조건이 함께 보였을까?</h2>
       <p>각 칸은 Creator 가격과 워터마크 제거 문구 순입니다. 390에서 관찰한 진입 위치를 기준으로 세 크기에서 동일한 스크롤 위치를 대조했습니다.</p>
@@ -53,23 +62,23 @@
         <tr><td>430 × 932</td><td>보임 / 가림</td><td>둘 다 보임</td><td>둘 다 보임</td></tr>
         <tr><td>1366 × 768</td><td>둘 다 보임</td><td>둘 다 보임</td><td>밖 / 보임</td></tr>
       </table>
-      <small>가림은 보상 카드가 9개 지점 모두를 덮은 경우입니다. 밖은 화면 밖, 보임은 9개 지점 전부가 해당 요소에 닿은 경우입니다.</small>
+      <small>가림은 하단 고정 퀘스트 팝업이 9개 지점 모두를 덮은 경우입니다. 밖은 화면 밖, 보임은 9개 지점 전부가 해당 요소에 닿은 경우입니다.</small>
     </div>
-    <h2>109초 동안 무엇을 선택할 수 있었을까?</h2>
-    <p>12월 14일 무료 계정에서 149자 원고로 자동 완성을 실행했습니다. 약 1초 간격으로 113번 화면을 기록했습니다.</p>
+    <h2>109초 AI 파이프라인 단계별 지연 분해 (후반 2단계 73.7% 편중)</h2>
+    <p>12월 14일 무료 계정에서 149자 원고로 자동 완성을 실행해 약 1초 간격으로 113번 화면을 기록했습니다. 디자인(39.6초 · 36.3%)과 영상 조합(40.7초 · 37.3%)이 전체 109초의 <strong>73.7%(80.3초)</strong>를 차지합니다.</p>
     <div class="paper">
-      <h2>처음 관찰한 시점</h2>
+      <h2>단계별 진입 시점 및 소요 비중</h2>
       <div class="track" aria-hidden="true">
-        <b style="width:7.8%"></b><b style="width:18.5%"></b><b style="width:36.4%"></b><b style="width:37.3%"></b>
+        <b style="width:7.8%"></b><b style="width:18.5%"></b><b style="width:36.3%"></b><b style="width:37.4%"></b>
       </div>
       <table>
-        <thead><tr><th>단계</th><th>경과</th><th>화면에서 확인한 변화</th></tr></thead>
+        <thead><tr><th>단계</th><th>진입 시각</th><th>소요 비중</th><th>화면에서 확인한 변화</th></tr></thead>
         <tbody>
-          <tr><td>대본</td><td>1.4초</td><td>미리 보기 문구 관찰</td></tr>
-          <tr><td>음성</td><td>8.5초</td><td>나레이션 제작</td></tr>
-          <tr><td>디자인</td><td>28.7초</td><td>장면별 자료 선택</td></tr>
-          <tr><td>영상 조합</td><td>68.3초</td><td>편집 전환 문구 사라짐</td></tr>
-          <tr><td>완성</td><td>109초</td><td>22.4초 영상 · 실제 5크레딧</td></tr>
+          <tr><td>대본 (LLM)</td><td>1.4초</td><td>8.5초 (7.8%)</td><td>미리 보기 전환 스위치 관찰 시작</td></tr>
+          <tr><td>음성 (TTS)</td><td>8.5초</td><td>20.2초 (18.5%)</td><td>나레이션 합성 진행</td></tr>
+          <tr><td>디자인 (장면·스톡)</td><td>28.7초</td><td>39.6초 (36.3%)</td><td>장면별 자료 선택 (후반 지연 1축)</td></tr>
+          <tr><td>영상 조합 (렌더)</td><td>68.3초</td><td>40.7초 (37.3%)</td><td>편집 전환 기회 종료 (후반 지연 2축)</td></tr>
+          <tr><td>완성</td><td>109.0초</td><td>합계 100%</td><td>22.4초 영상 · 실제 5크레딧 차감</td></tr>
         </tbody>
       </table>
       <p>화면 진행률 44%가 표시된 67.3초에는 선택지가 있었고, 65%가 표시된 68.3초에는 보이지 않았습니다. 이 영상 한 편의 관찰입니다.</p>

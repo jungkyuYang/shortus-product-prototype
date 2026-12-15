@@ -8,29 +8,45 @@ main{max-width:1000px}nav,.tools,form{display:flex;gap:8px;align-items:center;fl
 .row button[role=switch]{width:38px;height:22px;min-height:22px;padding:0;flex:none;border:0;border-radius:20px}.row i{height:22px;width:38px}.row i:after{width:16px;height:16px}.row button[aria-checked=true] i{background:#097756}.row button[aria-checked=true] i:after{left:19px}.body:has(.floating) .row:focus-within{z-index:2;position:relative}.body:has(.floating) .row:focus-within button{outline:3px solid #2d65de}.floating{z-index:1}.body .row span{max-width:52%}
 header b i{color:#df492d}nav{flex-wrap:wrap}nav a,nav b{font-size:14px;text-decoration:none;padding:8px 13px;border-radius:9px;background:white;color:#303659;border:1px solid #dedfeb}nav b{background:#20263b;color:white}body{background:#f3f5f7;color:#162233}button[aria-pressed=true]{background:#d7f4e9;color:#075942;border-color:#8fcfb7}h2 b{background:#e8edf2;color:#26344b}article:nth-of-type(2) h2 b{background:#046951;color:#fff}article h2{padding:12px 16px;font-size:17px}article{border-radius:14px}.paper h2{line-height:1.4}nav a:hover{border-color:#00815f}button:focus-visible,a:focus-visible{outline:3px solid #2779cf}dialog{max-width:min(92%,420px)}@media(max-width:450px){nav a,nav b{font-size:12px;padding:6px 7px}nav{gap:4px}.body .row span{font-size:13px}}
 
-/* Unified Signal Blue + Deep Ink Design System (matching ShortUs.html) */
+/* Unified Signal Blue + Deep Ink Design System (1:1 match with Route 00 src/style.css) */
 ::selection{background:#dbeafe;color:#0f172a}
-body{background:#f8fafc;color:#0f172a;font-variant-numeric:tabular-nums}
-header{background:#ffffff;border-bottom:1px solid #e2e8f0}
-header b i{color:#2563eb}
-nav a,nav b{border-color:#dbe3ee;color:#334155;background:#ffffff}
-nav b{background:#0f172a;color:#ffffff;border-color:#0f172a}
-nav a:hover{border-color:#2563eb;color:#2563eb}
+body{background:#f3f6fb;color:#151d32;font-variant-numeric:tabular-nums;word-break:keep-all}
+header.site-header{display:block;height:auto;padding:0;background:#ffffff;border-bottom:1px solid #e6eaf2}
+.site-head{max-width:1072px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:14px}
+.site-logo{display:inline-flex;align-items:center;gap:8px;font:900 24px Arial;letter-spacing:-1px;color:#151d32;text-decoration:none}
+.site-mark{background:#345bf5;color:#ffffff;transform:skew(-9deg);border-radius:9px;width:30px;height:30px;display:grid;place-items:center}
+.site-mark svg{transform:skew(9deg)}
+.site-beta{padding:3px 8px;color:#5b6580;background:#eff2f7;border-radius:6px;font-size:12px;font-weight:600;margin:0;border:0}
+.site-owner{margin-left:auto;color:#64748b;font-size:13px;font-weight:600;border:0;padding:0}
+.subnav{display:block;border-top:1px solid #eef2f7;background:#f8fafc}
+.subnav-inner{max-width:1072px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.subnav a{display:inline-flex;align-items:center;padding:5px 12px;min-height:auto;border-radius:999px;border:1px solid #dce2ed;background:#ffffff;color:#334155;text-decoration:none;font-size:12.5px;font-weight:600;transition:background .15s,border-color .15s,color .15s}
+.subnav a:hover{border-color:#2563eb;color:#1d4ed8}
+.subnav a.active{background:#2563eb;border-color:#2563eb;color:#ffffff}
+.subnav a.repo-link{margin-left:auto;background:#0f172a;border-color:#0f172a;color:#ffffff}
+.subnav a.repo-link:hover{background:#1e293b;color:#ffffff}
+@media(max-width:680px){.site-head{padding:0 16px}.site-owner{display:none}.subnav-inner{padding:8px 16px;gap:6px}.subnav a{font-size:11.5px;padding:4px 9px}.subnav a.repo-link{margin-left:0}}
+main{max-width:1072px;width:100%;margin:24px auto 36px;padding:0 24px}
+@media(max-width:680px){main{padding:0 16px}}
 button[aria-pressed=true]{background:#eff6ff;color:#1d4ed8;border-color:#93c5fd}
 h2 b{background:#f1f5f9;color:#334155}
 article:nth-of-type(2) h2 b{background:#2563eb;color:#ffffff}
 article{border-color:#e2e8f0;box-shadow:0 2px 10px rgba(15,23,42,.04)}
 .accent,.probe button{background:#2563eb;color:#ffffff;border-color:#2563eb}
-.probe{background:#eff6ff;border-color:#bfdbfe}
+.probe{background:#eff6ff;border:1px solid #bfdbfe;border-radius:13px;padding:16px 18px;margin:15px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.probe small{display:block;font-size:13px;color:#334155}
+.probe button:hover{background:#1d4ed8;border-color:#1d4ed8}
+#readout{display:flex;flex-wrap:wrap;gap:8px}
+#readout span{flex:1 1 255px;color:#0f172a;font-size:14px;padding:12px 15px;background:#ffffff;border:1px solid #cbd5e1;border-radius:9px;margin-top:9px}
 .row button[aria-checked=true] i{background:#2563eb}
 .offer{background:#1e293b;color:#ffffff}
-.offer.floating{background:#b91c1c;color:#ffffff}
+.offer.floating{background:#dc2626;color:#ffffff}
 .meter{color:#1d4ed8}
 .meter progress{accent-color:#2563eb}
 .verdict-row{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 2px}
 .vpill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:750}
 .vpill.bad{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
-.vpill.ok{background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4}
+.vpill.ok{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
 .vpill.out{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
 .compare-summary{margin-top:16px;background:#ffffff;border:1px solid #dce2ed;border-radius:14px;padding:14px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .compare-summary b{display:block;font-size:13px;margin-bottom:4px}
@@ -40,5 +56,5 @@ article{border-color:#e2e8f0;box-shadow:0 2px 10px rgba(15,23,42,.04)}
 @media(max-width:720px){.compare-summary{grid-template-columns:1fr}}
 .card-verdict{margin-top:12px;padding:8px 11px;border-radius:9px;font-size:12.5px;font-weight:700}
 .card-verdict.bad{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
-.card-verdict.warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
-.card-verdict.ok{background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4}
+.card-verdict.warn{background:#f8fafc;color:#334155;border:1px solid #cbd5e1}
+.card-verdict.ok{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}

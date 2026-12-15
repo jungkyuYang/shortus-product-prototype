@@ -95,9 +95,9 @@ export function ExportDecisionPanel({
         </button>
         <button
           className={"choice " + (showClean ? "chosen" : "")}
-          disabled={!canCompare || saving}
+          disabled={!verified || saving}
           aria-pressed={showClean}
-          onClick={onSelectClean}
+          onClick={canCompare ? onSelectClean : onOpenPlans}
         >
           <span className="radio" />
           <div>

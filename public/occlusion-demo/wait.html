@@ -7,47 +7,30 @@
   <title>쇼더스 · 생성 중 선택</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
-  <style>
-    .probe {
-      background: #edf7f4;
-      border: 1px solid #bfded6;
-      border-radius: 13px;
-      padding: 16px 18px;
-      margin: 15px 0 0;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: space-between;
-    }
-    .probe small { display: block; font-size: 13px; }
-    .probe button { background: #06594d; color: #ffffff; }
-    #readout { display: flex; flex-wrap: wrap; gap: 8px; }
-    #readout span {
-      flex: 1 1 255px;
-      color: #183440;
-      font-size: 14px;
-      padding: 12px 15px;
-      background: #ffffff;
-      border: 1px solid #d3dedf;
-      border-radius: 9px;
-      margin-top: 9px;
-    }
-  </style>
 </head>
 <body>
-  <header>
-    <div><b><i>▶</i> ShortUs</b><span>제품 개선 시연</span></div>
-    <small>양정규　 /　 Product Engineer</small>
+  <header class="site-header">
+    <div class="site-head">
+      <a class="site-logo" href="../">
+        <span class="site-mark"><svg viewBox="0 0 24 24" width="17" height="17" fill="white" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+        ShortUs
+      </a>
+      <span class="site-beta">프로토타입</span>
+      <span class="site-owner">양정규 · Product Engineer</span>
+    </div>
+    <nav class="subnav" aria-label="프로토타입 시연 메뉴">
+      <div class="subnav-inner">
+        <a href="../">00 · 스튜디오 · 요금 · 정체 복구</a>
+        <a href="index.html">01 · 390px 요금표 가림 검증</a>
+        <a class="active" aria-current="page" href="wait.html">02 · 1524px 대기 스위치 검증</a>
+        <a href="evidence.html">03 · 실측 데이터</a>
+        <a class="repo-link" href="https://github.com/jungkyuYang/shortus-product-prototype" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </nav>
   </header>
   <main>
-    <nav><a href="../">00 · 스튜디오 시연</a>
-      <a href="index.html">01 · 첫 결제</a>
-      <b>02 · 생성 중 선택</b>
-      <a href="evidence.html">03 · 실측 기록</a>
-    </nav>
-    <h1>영상 조합 전에 편집으로 바꿀 수 있을까요?</h1>
-    <p>왼쪽은 혜택을 접은 뒤, 오른쪽은 바로 스위치를 눌러 보세요. 65% 시점으로 이동하면 전환 기회가 끝납니다.</p>
+    <h1>영상 조합(68.3초) 전에 편집으로 바꿀 수 있을까요?</h1>
+    <p>왼쪽(A)은 <strong>우측 플로팅 Pro 팝업</strong>을 접어야 스위치를 누를 수 있고, 오른쪽(B)은 선택지 아래에 배치해 즉시 누를 수 있습니다. 65% 시점으로 이동하면 편집 전환 기회가 끝납니다.</p>
     <div class="tools" aria-label="시연 시점">
       <button data-stage="early">37%　디자인</button>
       <button data-stage="late">65%　렌더링</button>
