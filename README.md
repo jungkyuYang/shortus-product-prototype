@@ -106,25 +106,35 @@ Studio 월 99,000원은 약 216편 기준 약 458원, 월 12편 기준 8,250원�
 
 ## 코드에서 확인할 설계
 
+두 가설을 한 화면에서 비교할 수 있도록 React 스튜디오를 화면, 상태 제어, 도메인 규칙, 미디어 처리로 나눴습니다. 요금 추천과 크레딧 차감 규칙은 React 없이 테스트할 수 있습니다. 가림을 재현하는 HTML 데모는 스튜디오와 별도로 실행됩니다.
+
+**구조를 다시 검토할 시점**　현재 스튜디오는 화면 하나를 중심으로 구성했고, FSD(Feature-Sliced Design)의 기능별 슬라이스와 공개 진입점은 도입하지 않았습니다. [자막 편집기](src/components/CaptionEditor.tsx)가 [스튜디오 컨트롤러](src/hooks/useStudioController.ts)의 반환값 전체를 받아 요금제 상태까지 볼 수 있습니다. 편집기를 다른 화면에서도 쓰게 되면 먼저 자막 초안과 장면 선택, 적용·취소에 필요한 값과 콜백만 받도록 좁히고 편집 상태를 분리할 수 있습니다.
+
 ```mermaid
 flowchart TD
   App["App.tsx"] --> Hook["useStudioController"]
   App --> UI["패널과 다이얼로그"]
   App --> Stage["VideoStage"]
-  Hook --> State["renderMachine · qualityGate · telemetry"]
-  UI --> Editor["CaptionEditor · 장면별 자막"]
-  UI --> Plans["plans · 단가 계산"]
+  Hook --> State["renderMachine · telemetry"]
+  Hook --> Quality["qualityGate · 자막 검사"]
+  Hook --> Plans
+  App --> Editor["CaptionEditor · 장면별 자막"]
+  Editor --> Quality
+  UI --> Plans["plans · 요금 추천과 단가 계산"]
+  UI --> Quality
   Hook --> Export["webmExporter"]
   Stage --> Canvas["shortPreviewRenderer"]
   Export --> Canvas
   App --> Nav["StudioHeader"]
-  Nav --> Billing["index.html · billing.js"]
-  Nav --> Wait["wait.html · wait.js"]
-  Nav --> Evidence["evidence.html"]
+  Nav -.-> Billing["index.html · billing.js"]
+  Nav -.-> Wait["wait.html · wait.js"]
+  Nav -.-> Evidence["evidence.html"]
   Billing --> Model["model.js"]
   Wait --> Model
   Evidence --> CSV["billing · switches · timeline CSV"]
 ```
+
+실선은 코드에서 사용하는 모듈과 자료를, 점선은 별도 데모로 이동하는 링크를 나타냅니다.
 
 | 코드 | 구현 범위와 한계 |
 | --- | --- |
