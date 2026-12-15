@@ -1,84 +1,150 @@
 # ShortUs Product Prototype
 
-패스트뷰(Fastview) **Product Engineer** 사전 과제([쇼더스 ShortUs](https://shortus.viewus.co.kr/))의 개선 가설을 검증하기 위해 구현한 인터랙티브 프로토타입입니다.
+[![CI & Deploy](https://github.com/jungkyuYang/shortus-product-prototype/actions/workflows/deploy.yml/badge.svg)](https://github.com/jungkyuYang/shortus-product-prototype/actions/workflows/deploy.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2563eb?logo=githubpages&logoColor=white)](https://jungkyuyang.github.io/shortus-product-prototype/)
+[![Tests](https://img.shields.io/badge/Automated%20Tests-34%2F34%20Passing-0f766e)](#5-로컬-실행-및-검증)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6?logo=typescript&logoColor=white)](tsconfig.json)
+[![Audit](https://img.shields.io/badge/npm%20audit-0%20vulnerabilities-16a34a)](#5-로컬-실행-및-검증)
 
-> **라이브 데모 바로 열기 (설치 불필요)**
-> - **스튜디오 · 요금 · 정체 복구 시연:** https://jungkyuyang.github.io/shortus-product-prototype/
-> - **390px 모바일 요금표 가림 검증 (A vs B):** https://jungkyuyang.github.io/shortus-product-prototype/occlusion-demo/index.html
-> - **1524px 대기 중 편집 스위치 가림 검증 (A vs B):** https://jungkyuyang.github.io/shortus-product-prototype/occlusion-demo/wait.html
-> - **직접 체험 실측 데이터 (CSV·요약):** https://jungkyuyang.github.io/shortus-product-prototype/occlusion-demo/evidence.html
+패스트뷰(Fastview) **Product Engineer** 사전 과제([쇼더스 ShortUs](https://shortus.viewus.co.kr/))의 개선 가설을 검증하기 위해 직접 설계·구현·배포한 인터랙티브 프로토타입입니다.
 
----
-
-## 1. 무엇을 풀었는가 (핵심 문제와 가설)
-
-가입부터 대본 입력, 영상 생성, 완성본 확인, 공식 도움말 대조, 요금표 진입까지 7단계 퍼널을 직접 체험한 뒤 **무료 혜택을 깎지 않고 가장 확실하게 검증할 수 있는 두 병목**을 우선 구현했습니다.
-
-### 지정 주제: 무료 사용자의 유료 전환율 향상
-- **문제:** 무료 혜택(50크레딧·1080p·다운로드·30일 보관)이 넉넉해 소량 크리에이터는 크레딧 부족이 아니라 **워터마크 제거 순간**에 결제합니다. 그런데 완성 화면은 Pro(19,800원)가 부각되고 Creator(월 8,900원 · 글로벌 경쟁 OpusClip $15 대비 절반 이하) 및 **"구독 후 같은 대본 재제작 시 추가 차감 0"** 조건이 보이지 않으며, 390×844 모바일 요금표에서는 하단 퀘스트 보상 카드가 Creator 가격과 제거 조건을 순차적으로 가립니다.
-- **구현한 개선 (1~2순위):**
-  1. **보상 카드 하단 배치(A→B) + 최소 요금·재제작 조건 안내(B→C 분리):** 기존 워터마크 비교 토글은 보존하고, 가격·정책 인지 마찰과 모바일 가림을 해소했습니다.
-  2. **4주 제작량 계산기 & 단가 분리 표기 모달:** `한도 편당 단가(458~556원)`와 `내 제작량 기준 체감 단가`를 분리해 산수 착시를 없애고, Pro→Creator 이동으로 인한 매출 역전(ARPU)을 계산하는 도메인 함수를 구현했습니다.
-
-### 자유 주제: 사용자 입장에서 제품 만족도 향상
-- **문제:** 149자 원고 자동 완성(실측 109초) 중 **편집 전환 기회는 완성 41초 전(영상 조합 단계, 68.3초)에 조용히 종료**됩니다. 그런데 데스크톱(1524×728·1366×768)에서 Pro 첫 구독 배너가 편집 스위치(`38×22px`)를 완전히 가리고 있으며, 생성이 멈추거나 길어질 때 크레딧이 차감될지 모르는 불안이 큽니다. 또한 게스트 체험에서는 선택한 기사와 무관한 예시 영상이 나오는 불일치가 확인되었습니다.
-- **구현한 개선 (1~2순위):**
-  1. **Pro 배너 하단 배치 + 기한 만료·정체 0-크레딧 가드:** 배너를 스위치 아래로 옮기고, 확인창 도중 편집 기한이 만료되어도 자동 완성을 안전하게 유지합니다. 68% 정체/실패 시 부정확한 남은 시간 표시를 중단하고 잔액 50크레딧 유지·원클릭 재시도(완료 시 1회만 차감)를 제공합니다.
-  2. **게시 전 4항목 품질 게이트 + 게스트 소재 1:1 프리셋:** 제목 길이·23자 잘림·자막 안전영역·1회 차감 사전 검수와 소재-영상 1:1 매칭 프리셋을 구현했습니다.
+> **1클릭 라이브 체험 (설치·로그인 불필요)**
+> | 시연 화면 | 검증 가설 | 바로가기 |
+> |---|---|---|
+> | **00 · 스튜디오 · 요금 · 정체 복구** | H1·H2·H5·H6 통합 시연 (22초 실제 WebM 저장 포함) | [라이브 열기 ↗](https://jungkyuyang.github.io/shortus-product-prototype/) |
+> | **01 · 390px 모바일 요금표 가림 검증** | H1 (보상 하단 배치 A→B · 최소 요금 안내 B→C 분리) | [라이브 열기 ↗](https://jungkyuyang.github.io/shortus-product-prototype/occlusion-demo/index.html) |
+> | **02 · 1524px 대기 스위치 가림 검증** | H5 (Pro 배너 하단 배치 · 9점 실시간 검사 · 기한 만료 분기) | [라이브 열기 ↗](https://jungkyuyang.github.io/shortus-product-prototype/occlusion-demo/wait.html) |
+> | **03 · 직접 체험 실측 데이터** | 12/14 실측 표 · 원본 CSV 3종 (`billing` · `switches` · `timeline`) | [라이브 열기 ↗](https://jungkyuyang.github.io/shortus-product-prototype/occlusion-demo/evidence.html) |
 
 ---
 
-## 2. 구현 범위 vs 의도적 제외 (Scope Cut)
+## 1. 시연 녹화 (23초 전체 흐름)
 
-| 구분 | 구현 완료 (라이브 데모에서 직접 확인 가능) | 의도적 제외 (4시간 스코프 컷) |
-|---|---|---|
-| **전환 (지정)** | • 기존 워터마크 비교 토글 보존 + Creator 8,900원·재제작 0차감 안내 (`시연 설정`에서 B/C 전환)<br>• 4주 제작량 추천 모달 + 한도/체감 단가 분리 표기 + ARPU 역전 계산 (`src/domain/plans.ts`)<br>• 390px 요금표 보상 하단 배치 A/B 비교 + 실시간 포인터 가림 검사 (`occlusion-demo/index.html`) | • 실제 PG 결제 연동 및 서버 권한 테이블 조회<br>• 실제 A/B 트래픽 무작위 배정 서버 |
-| **만족도 (자유)** | • 1524px 대기 중 Pro 배너 하단 배치 A/B 비교 + 기한 만료·취소/Esc 안전 상태 모델 (`model.js`)<br>• 68% 정체/실패 시뮬레이션 (`시연 설정`), 0-크레딧 보호, 원클릭 재시도, 5점 만족도<br>• 4항목 품질 게이트, 게스트 1:1 프리셋, 540×960 22초 실제 WebM 생성·다운로드 | • 실제 LLM 대본·TTS·서버 렌더링 파이프라인<br>• 유튜브 OAuth 발행 및 서버 무음/정지화면 분석 |
+실제 배포된 GitHub Pages에서 **워터마크 비교 → 월간 요금 계산기 → 4항목 품질 검수 → 68% 정체 0-크레딧 복구 → 390px/1524px 가림 A/B 실시간 검사**까지 직접 동작시킨 녹화입니다.
+
+![ShortUs Prototype Live Walkthrough](docs/demo-walkthrough.gif)
+
+> 고화질 원본 영상(H.264 MP4, 960×600, 24fps): [`docs/demo-walkthrough.mp4`](docs/demo-walkthrough.mp4)
 
 ---
 
-## 3. 프로젝트 구조
+## 2. 핵심 화면 미리보기
 
-```text
-shortus-product-prototype/
-├── src/
-│   ├── domain/                  # 순수 비즈니스 로직 (프레임워크 비의존)
-│   │   ├── plans.ts             # 4티어 요금·한도/체감 단가·ARPU 역전 계산
-│   │   ├── renderMachine.ts     # 생성 상태 머신 (정체/실패 시 0차감·완료 시 1회 차감)
-│   │   ├── qualityGate.ts       # 게시 전 제목·23자 잘림·자막 안전영역 검수
-│   │   ├── presets.ts           # 게스트 소재-결과 1:1 프리셋
-│   │   ├── telemetry.ts         # 실험 이벤트 로깅·표본 크기 산출 (양측 α=5%, 80%)
-│   │   └── __tests__/           # Vitest 단위·회귀 테스트 (26건)
-│   ├── components/              # UI 컴포넌트 (60fps VideoStage 격리)
-│   ├── film.ts                  # 브라우저 Canvas + MediaRecorder 22초 WebM 생성
-│   └── App.tsx                  # 통합 스튜디오 진입점 + 상단 시연 전환 내비게이션
-├── public/occlusion-demo/       # 390px 요금표 / 1524px 대기 스위치 A/B 검증기
-│   ├── index.html / wait.html / evidence.html
-│   ├── model.js / test.cjs      # 무의존성 상태 모듈 및 Node 테스트 (8건)
-│   └── billing.csv / switches.csv / timeline.csv  # 직접 체험 실측 CSV
-└── .github/workflows/deploy.yml # 테스트(34건) 통과 후 GitHub Pages 자동 배포
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/01-studio-export.png" alt="스튜디오 완성 및 워터마크 비교" />
+      <br /><b>① 스튜디오 완성 · 최소 요금/재제작 안내 · 품질 게이트</b><br />
+      기존 워터마크 비교 토글을 보존하고 <code>Creator 월 8,900원부터 · 같은 대본 재제작 추가 차감 0</code>과 4항목 품질 검수를 통합했습니다.
+    </td>
+    <td width="50%">
+      <img src="docs/02-plans-modal.png" alt="4주 제작량 계산기 및 단가 분리 요금 모달" />
+      <br /><b>② 4주 제작량 계산기 · 한도/체감 단가 분리 모달</b><br />
+      ‘월 0편’ 초기값 문제를 해소하고, <code>한도 편당 단가(458~556원)</code>와 <code>내 제작량 기준 체감 단가</code>를 분리 표기합니다.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/03-occlusion-billing.png" alt="390px 모바일 요금표 A/B 가림 비교" />
+      <br /><b>③ 390px 모바일 요금표 보상 가림 A/B 검증</b><br />
+      하단 고정 퀘스트 카드가 Creator 가격·제거 조건을 순차 가리는 문제(A)를 목록 아래 배치(B)로 해소합니다.
+    </td>
+    <td width="50%">
+      <img src="docs/04-occlusion-wait.png" alt="1524px 대기 중 배너 가림 A/B 및 9점 실시간 검사" />
+      <br /><b>④ 1524px 대기 중 편집 스위치 가림 A/B &amp; 9점 실시간 검사</b><br />
+      배너를 선택지 아래로 옮겨 <code>도달 0/9 → 9/9</code>를 즉시 검증하고, 확인창 중 기한 만료(68초) 시 자동 완성을 안전하게 유지합니다.
+    </td>
+  </tr>
+</table>
+
+---
+
+## 3. 문제 정의와 구현 범위 (4시간 스코프 컷)
+
+무료 혜택을 줄여 반발을 사지 않고, **기존 무료 사용자 반발 리스크가 0이면서 1~2화면 수정으로 즉시 검증 가능한 핵심 병목**만 우선 구현했습니다.
+
+| 주제 | 가설 | 구현 완료 (라이브에서 직접 확인 가능) | 의도적 제외 (스코프 컷) |
+|---|---|---|---|
+| **지정 주제**<br>유료 전환율 | **H1** 보상 하단 이동 + 최소 요금·재제작 안내<br>**H2** 4주 제작량 계산기 + 단가 분리 모달 | • 기존 워터마크 비교 토글 보존 + B/C 가격 안내 전환(`시연 설정`)<br>• 390px 보상 A/B 배치 및 B/C 가격 문구 분리 비교기<br>• 4주 추천 계산기 + 한도/체감 단가 분리 + Pro→Creator 매출 역전(ARPU) 산식 | • 실제 PG 결제 연동<br>• 서버 권한 테이블 조회<br>• 실제 A/B 트래픽 배정 서버 |
+| **자유 주제**<br>제품 만족도 | **H5** 배너 하단 배치 + 기한·정체 0-크레딧 가드<br>**H6** 4항목 품질 게이트 + 게스트 1:1 프리셋 | • 1524px 배너 A/B 비교 + 9점 실시간 포인터 가림 검사<br>• 확인창 기한 만료·취소/Esc 안전 상태 모듈(`model.js`)<br>• 68% 정체/실패 시뮬레이션, 0-크레딧 유지, 원클릭 재시도<br>• 4항목 품질 게이트, 게스트 1:1 프리셋, 540×960 22초 실제 WebM 저장 | • 실제 LLM 대본·TTS·서버 렌더<br>• 유튜브 OAuth 발행<br>• 서버 무음·정지화면 파이프라인 탐지 |
+
+---
+
+## 4. 아키텍처 및 코드 설계 포인트
+
+프레임워크 비의존 **순수 도메인 계층(`src/domain/`)**과 **60fps 캔버스 재생 격리(`VideoStage`)**, 그리고 **무의존성 기하·상태 검증기(`public/occlusion-demo/`)**로 책임을 분리했습니다.
+
+```mermaid
+flowchart LR
+  subgraph UI["React 19 + TypeScript UI (src/)"]
+    App["App.tsx<br/>통합 내비 · 상태 오케스트레이션"]
+    Stage["VideoStage.tsx<br/>60fps Canvas 격리 · 22초 WebM"]
+    Panels["Script / Render / Export / Dialogs"]
+  end
+
+  subgraph Domain["Pure Domain Layer (src/domain/)"]
+    Plans["plans.ts<br/>4티어 단가 · ARPU 역전 계산"]
+    Machine["renderMachine.ts<br/>정체 0차감 · 완료 1회 차감"]
+    Gate["qualityGate.ts<br/>제목·23자·자막 안전영역 검수"]
+    Tele["telemetry.ts<br/>이벤트 로그 · 표본 크기 산출"]
+  end
+
+  subgraph Verifier["Occlusion A/B Verifier (public/occlusion-demo/)"]
+    Billing["index.html<br/>390px 요금표 A/B · B/C"]
+    Wait["wait.html + model.js<br/>1524px 9점 검사 · 기한 분기"]
+    CSV["billing / switches / timeline CSV"]
+  end
+
+  App --> Stage
+  App --> Panels
+  Panels --> Plans
+  App --> Machine
+  Panels --> Gate
+  App --> Tele
+  App -.->|상단 내비| Billing
+  App -.->|상단 내비| Wait
+  Wait --> CSV
 ```
 
+### 주요 엔지니어링 디테일
+- **Strict TypeScript:** `strict`, `noUnusedLocals`, `noUnusedParameters`, `noFallthroughCasesInSwitch` 활성화 (`tsconfig.json`).
+- **60fps 리렌더 격리:** Canvas 애니메이션 루프를 `VideoStage` 내부로 격리해 재생 중에도 폼·요금 패널이 불필요하게 재렌더링되지 않습니다.
+- **순수 상태 머신 + 회귀 테스트 34건:**
+  - `src/domain/__tests__/prototype.test.ts` (**Vitest 26건**): 정체/실패 시 0-크레딧 보호, 완료 시 1회 차감, `firstMonthRevenueDeltaKrw(1, 2) === -2000` ARPU 역전 방어, 한도 vs 체감 단가 분리 계산, `NaN` 입력 방어, 표본 크기 산출(13,914 / 1,266 / 3,122명).
+  - `public/occlusion-demo/test.cjs` (**Node 무의존성 8건**): 확인창 취소/Esc 시 기한 만료 오발동 차단, 기한 만료 확정 시 자동 완성 유지, 단일 카드 초기화 격리, 9점 가시성 분류.
+- **오프라인 안전 경계:** 외부 API 호출, 실제 결제, 로컬 스토리지 쓰기를 모두 `0건`으로 제한했습니다.
+
 ---
 
-## 4. 로컬 실행 및 테스트
+## 5. 로컬 실행 및 검증
 
 ```bash
 npm ci
-npm test          # Vitest 26건 + occlusion-demo Node 테스트 8건 (총 34건)
-npm run dev       # 로컬 개발 서버 실행
-npm run build     # TypeScript 검사 + 프로덕션 빌드 (dist/)
+npm run check     # TypeScript 검사 + 자동 테스트 34건(Vitest 26 + Node 8) + 프로덕션 빌드
+npm run dev       # 로컬 개발 서버 실행 (http://localhost:5173)
 ```
 
-> 모든 시연은 브라우저 안에서 오프라인으로 동작하며, 외부 네트워크 호출·실제 결제·로컬 스토리지 저장을 수행하지 않습니다.
+| 명령어 | 수행 내용 |
+|---|---|
+| `npm run typecheck` | `tsc --noEmit` 타입 무결성 검사 |
+| `npm test` | Vitest 26건 + `public/occlusion-demo/test.cjs` 8건 (총 34건) |
+| `npm run build` | 타입 검사 + GitHub Pages 배포용 `dist/` 빌드 |
+| `npm run build:singlefile` | 오프라인 단독 실행용 `dist/ShortUs.html` 번들 생성 |
+| `npm run check` | `typecheck` → `test` → `build` 1커맨드 전체 검증 (CI 동일) |
 
 ---
 
-## 5. AI 도구 활용 방식
+## 6. AI 도구 활용 및 직접 교정한 결함
 
-- **직접 수행:** 쇼더스 7단계 퍼널 2회 체험, 공식 도움말·경쟁 가격(OpusClip) 대조, 세그먼트 분리 및 우선순위 결정, 과도한 가설·초기 오판 철회.
-- **AI 활용 (Codex/에이전트):** 반복 계측 기록(타임라인·가림 좌표), React/TypeScript 컴포넌트 및 단위 테스트 초안 작성, 독립 레드팀 검토.
-- **직접 잡아낸 주요 결함:**
-  1. 요금 모달에서 Studio 한도 편수(216편) 옆에 사용자 12편 기준 단가(8,250원)를 함께 적어 산수 착시가 생기던 문제를 분리 표기 + 테스트로 교정.
-  2. 확인창 취소/Esc 시 기한 만료 경고가 잘못 발동하던 상태 버그를 순수 상태 모듈(`model.js`)로 격리 수정.
-  3. 60fps 캔버스 재생 루프가 전체 앱을 재렌더링하던 병목을 `VideoStage` 컴포넌트로 분리.
+- **본인 주도:** 쇼더스 7단계 퍼널 2회 직접 체험, 공식 도움말·경쟁 가격(OpusClip) 대조, 세그먼트 분리 및 우선순위·스코프 컷 확정.
+- **AI 활용 (Codex/에이전트):** 반복 계측 기록, React/TypeScript 컴포넌트 및 단위 테스트 초안 작성, 독립 레드팀 반박 검토.
+- **직접 잡아낸 대표 결함 3건:**
+  1. **초기 가설 재검증 철회:** 1차 체험의 ‘워터마크 토글 부재·장면 66% 소실’ 추정을 2차 재체험·공식 도움말 대조로 반증해 철회.
+  2. **요금 모달 단가 착시 교정:** `Studio 최대 216편` 옆에 내 12편 기준 단가(`8,250원`)를 붙여 혼동을 주던 문제를 한도 단가(`458원`) vs 체감 단가(`8,250원`) 분리 표기 + Vitest 회귀 테스트로 잠금.
+  3. **경계 상태·성능 버그 수정:** 확인창 취소/Esc 시 기한 만료 경고가 오발동하던 버그와 60fps 전체 리렌더 병목을 `model.js`·`VideoStage`로 격리 해결.
+
+---
+
+## License
+
+MIT License — see [`LICENSE`](LICENSE). 본 저장소는 채용 사전 과제용 프로토타입이며 쇼더스(ShortUs)의 실제 소스 코드나 비공개 데이터를 포함하지 않습니다.

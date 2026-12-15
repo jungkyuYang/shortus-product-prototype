@@ -1,7 +1,9 @@
-name: Test and Deploy to GitHub Pages
+name: CI and Deploy to GitHub Pages
 
 on:
   push:
+    branches: ["main"]
+  pull_request:
     branches: ["main"]
   workflow_dispatch:
 
@@ -15,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  verify-and-build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -30,23 +32,22 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run automated tests (34 tests)
-        run: npm test
-
-      - name: Build production site
-        run: npm run build
+      - name: Typecheck, automated tests (34), and production build
+        run: npm run check
 
       - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: verify-and-build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

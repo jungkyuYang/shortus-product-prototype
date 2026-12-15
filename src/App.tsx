@@ -193,12 +193,17 @@ export function App() {
           </div>
           <div className="beta">프로토타입</div>
           <div className="tools">
-            <button className="credit" onClick={() => openPanel("info")}>
+            <button
+              type="button"
+              className="credit"
+              onClick={() => openPanel("info")}
+            >
               <Coins />
               {state.remainingCredits}
               <span> 크레딧</span>
             </button>
             <button
+              type="button"
               className="lab"
               onClick={() => {
                 setDraft({ mode, issue, verified });
@@ -213,7 +218,7 @@ export function App() {
         </div>
         <nav className="subnav" aria-label="프로토타입 시연 메뉴">
           <div className="subnav-inner">
-            <a className="active" href="./">
+            <a className="active" aria-current="page" href="./">
               00 · 스튜디오 · 요금 · 정체 복구
             </a>
             <a href="./occlusion-demo/index.html">
